@@ -189,15 +189,21 @@ PORTFOLIO_SENSORS: tuple[PortfolioSensorDescription, ...] = (
 )
 
 
+def _portfolio_device_fields(coordinator: ScalableCoordinator) -> dict[str, Any]:
+    """The portfolio's device as plain fields: a device info is a dataclass
+    since Home Assistant 2026.12 and can no longer be unpacked."""
+    return {
+        "identifiers": {(DOMAIN, coordinator.data.portfolio_id)},
+        "name": f"{coordinator.entry_name} Broker",
+        "manufacturer": MANUFACTURER,
+        "model": "Broker",
+        "entry_type": DeviceEntryType.SERVICE,
+        "configuration_url": "https://de.scalable.capital/broker",
+    }
+
+
 def _portfolio_device(coordinator: ScalableCoordinator) -> DeviceInfo:
-    return DeviceInfo(
-        identifiers={(DOMAIN, coordinator.data.portfolio_id)},
-        name=f"{coordinator.entry_name} Broker",
-        manufacturer=MANUFACTURER,
-        model="Broker",
-        entry_type=DeviceEntryType.SERVICE,
-        configuration_url="https://de.scalable.capital/broker",
-    )
+    return DeviceInfo(**_portfolio_device_fields(coordinator))
 
 
 async def async_setup_entry(
@@ -224,7 +230,7 @@ async def async_setup_entry(
     parent = dr.async_get(hass).async_get_or_create(
         config_entry_id=entry.entry_id,
         config_subentry_id=broker.subentry_id,
-        **_portfolio_device(coordinator),
+        **_portfolio_device_fields(coordinator),
     )
 
     async_add_entities(

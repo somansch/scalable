@@ -2,6 +2,11 @@
 
 All notable changes to this integration are documented here.
 
+## v3.0.1
+
+### Fixed
+- **No more deprecation warning under Home Assistant 2026.12.** Home Assistant 2026.12 changed what a device's description is in its code, and reports the old way of handing it on as deprecated - one warning per start, for the portfolio's device. The integration now registers that device the way that works in both the new and the older versions. Nothing changes for the devices or their entities.
+
 ## v3.0.0
 
 **From this version on, Home Assistant asks two public services about the securities the cards show** - Parqet for a logo and OpenFIGI for the short name - and sends each the security's ISIN, nothing else. See **Logos and short names** below and in the README.
