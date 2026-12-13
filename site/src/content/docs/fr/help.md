@@ -3,7 +3,7 @@ title: "Aide et contribution"
 description: "Où signaler un problème, comment contribuer, et l'avertissement."
 ---
 
-Si vous rencontrez un problème, n'hésitez pas à ouvrir une [issue](https://github.com/somansch/scalable/issues) et je ferai de mon mieux pour vous aider. Si vous avez quelque chose à apporter, votre aide est vivement appréciée ! Si vous souhaitez ajouter une nouvelle fonctionnalité, ouvrez d'abord une pull request afin que nous puissions en discuter les détails.
+Si vous rencontrez un problème, n'hésitez pas à ouvrir une [issue](https://github.com/somansch/scalable/issues) et je ferai de mon mieux pour vous aider. Si vous avez quelque chose à apporter, votre aide est vivement appréciée ! Si vous souhaitez ajouter une nouvelle fonctionnalité, ouvrez d'abord une issue afin que nous puissions en discuter les détails.
 
 ## Avertissement
 

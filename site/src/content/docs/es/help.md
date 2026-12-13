@@ -3,7 +3,7 @@ title: "Ayuda y contribución"
 description: "Dónde informar de un problema, cómo contribuir y el aviso legal."
 ---
 
-Si encuentras un problema, no dudes en abrir una [incidencia](https://github.com/somansch/scalable/issues) y haré todo lo posible por ayudarte. Si tienes algo que aportar, ¡tu ayuda es muy bienvenida! Si quieres añadir una función nueva, abre primero un pull request para que podamos comentar los detalles.
+Si encuentras un problema, no dudes en abrir una [incidencia](https://github.com/somansch/scalable/issues) y haré todo lo posible por ayudarte. Si tienes algo que aportar, ¡tu ayuda es muy bienvenida! Si quieres añadir una función nueva, abre primero una incidencia para que podamos comentar los detalles.
 
 ## Aviso legal
 

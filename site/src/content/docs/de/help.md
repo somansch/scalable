@@ -3,7 +3,7 @@ title: "Hilfe und Mitarbeit"
 description: "Wo du ein Problem meldest, wie du beitragen kannst, und der Haftungsausschluss."
 ---
 
-Wenn du ein Problem findest, eröffne gern ein [Issue](https://github.com/somansch/scalable/issues), und ich tue mein Bestes, um zu helfen. Wenn du etwas beitragen möchtest, ist deine Hilfe sehr willkommen! Wenn du eine neue Funktion ergänzen möchtest, eröffne bitte zuerst einen Pull Request, damit wir die Einzelheiten besprechen können.
+Wenn du ein Problem findest, eröffne gern ein [Issue](https://github.com/somansch/scalable/issues), und ich tue mein Bestes, um zu helfen. Wenn du etwas beitragen möchtest, ist deine Hilfe sehr willkommen! Wenn du eine neue Funktion ergänzen möchtest, eröffne bitte zuerst ein Issue, damit wir die Einzelheiten besprechen können.
 
 ## Haftungsausschluss
 
