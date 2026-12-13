@@ -8,6 +8,8 @@ export const SITE = {
   marketplace:
     "https://my.home-assistant.io/redirect/marketplace_repository/?owner=somansch&repository=scalable&category=Integration",
   coffee: "https://buymeacoffee.com/ou4lgpvlju",
+  // The page with all of somansch's integrations.
+  hub: "https://somansch.github.io/",
   // The landing page's live demo. false: a site without one.
   demo: true,
 };

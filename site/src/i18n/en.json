@@ -117,6 +117,8 @@
     "unofficial": "Unofficial.",
     "disclaimer": "Not affiliated with, endorsed by or supported by Scalable Capital. “Scalable” and its logo are trademarks of Scalable Capital GmbH.",
     "simulated": "The account on this page is made up: the companies, the prices and the news are invented. No data leaves your browser.",
+    "more": "More integrations:",
+    "more_text": "Have a look at {hub} to explore my other integrations.",
     "thanks": "If one of my integrations has helped you, I'd be glad about a coffee or a beer.",
     "coffee": "Buy me a ☕/🍺"
   },

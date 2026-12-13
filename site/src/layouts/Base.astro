@@ -84,7 +84,7 @@ const shell = { locales: locales.map(({ code, url, suggest }) => ({ code, url, s
     <footer class="foot">
       <p><strong>{t.foot.unofficial}</strong> {t.foot.disclaimer}</p>
       <slot name="foot" />
-      <p>{t.foot.thanks} <a href={SITE.coffee}>{t.foot.coffee}</a></p>
+      <p><strong>{t.foot.more}</strong> {t.foot.more_text.split("{hub}")[0]}<a href={SITE.hub}>somansch.github.io</a>{t.foot.more_text.split("{hub}")[1]} {t.foot.thanks} <a href={SITE.coffee}>{t.foot.coffee}</a></p>
     </footer>
 
     <script type="application/json" id="shell" set:html={JSON.stringify(shell).replace(/</g, "\\u003c")} />

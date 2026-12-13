@@ -117,6 +117,8 @@
     "unofficial": "Inoffiziell.",
     "disclaimer": "Nicht mit Scalable Capital verbunden, nicht von Scalable Capital unterstützt oder empfohlen. „Scalable“ und das zugehörige Logo sind Marken der Scalable Capital GmbH.",
     "simulated": "Das Konto auf dieser Seite ist erfunden: Die Unternehmen, die Kurse und die Nachrichten sind ausgedacht. Keine Daten verlassen deinen Browser.",
+    "more": "Weitere Integrationen:",
+    "more_text": "Schau auf {hub} vorbei, um meine anderen Integrationen zu erkunden.",
     "thanks": "Wenn dir eine meiner Integrationen geholfen hat, freue ich mich über einen Kaffee oder ein Bier.",
     "coffee": "Buy me a ☕/🍺"
   },
