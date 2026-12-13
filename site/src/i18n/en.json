@@ -100,7 +100,7 @@
       ],
       [
         "Install the integration",
-        "Through the Marketplace (HACS), or by hand. Then restart Home Assistant."
+        "Through the Marketplace (HACS), or by hand."
       ],
       [
         "Add the integration",

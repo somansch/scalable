@@ -23,7 +23,7 @@ Typical reasons to use it:
 ## Quick start
 
 1. In Scalable's **web** version, switch on **Scalable MCP** ([Before you start](scalable-mcp/)).
-2. **Install** via [Marketplace (HACS)](installation/#marketplace-hacs) or [manually](installation/#manual), then restart Home Assistant.
+2. **Install** via [Marketplace (HACS)](installation/#marketplace-hacs) or [manually](installation/#manual).
 3. **Settings → Devices & Services → Add Integration**, search for "Scalable Capital", give the entry a name and sign in to Scalable ([Setting up](setup/)).
 4. Put it on a dashboard: **Add card → Scalable Capital** gives you the [card that comes with the integration](card/), **Scalable Capital Ticker** its [ticker](ticker-card/). Or use the [sensors](entities/) in any card you like.
 
