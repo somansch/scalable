@@ -355,6 +355,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   color: var(--ink-soft);
 }
 .foot strong { font-weight: 500; color: var(--ink); }
+.foot a { color: inherit; }
 
 /* ------------------------------------------------------------- documentation */
 .doc {

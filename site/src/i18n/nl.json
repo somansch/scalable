@@ -116,7 +116,9 @@
   "foot": {
     "unofficial": "Onofficieel.",
     "disclaimer": "Niet verbonden met, goedgekeurd door of ondersteund door Scalable Capital. “Scalable” en het bijbehorende logo zijn handelsmerken van Scalable Capital GmbH.",
-    "simulated": "De rekening op deze pagina is verzonnen: de bedrijven, de koersen en het nieuws zijn bedacht. Er verlaten geen gegevens je browser."
+    "simulated": "De rekening op deze pagina is verzonnen: de bedrijven, de koersen en het nieuws zijn bedacht. Er verlaten geen gegevens je browser.",
+    "thanks": "Als een van mijn integraties je heeft geholpen, ben ik blij met een kop koffie of een biertje.",
+    "coffee": "Buy me a ☕/🍺"
   },
   "client": {
     "copied": "Gekopieerd"
