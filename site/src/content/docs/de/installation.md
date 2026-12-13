@@ -21,7 +21,6 @@ Der empfohlene Weg. Scalable Capital steht in der Standardliste des Marketplace 
 
 1. Klicke auf die Schaltfläche oben, oder öffne den Marketplace (HACS) in Home Assistant und suche nach „Scalable Capital“
 2. Klicke auf die Schaltfläche zum Herunterladen (englisch **Download**)
-3. Starte Home Assistant neu
 
 ## Manuell
 

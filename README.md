@@ -81,7 +81,6 @@ The recommended way. Scalable Capital is in the default list of the Marketplace 
 
 1. Click the button above, or open Marketplace (HACS) in Home Assistant and search for "Scalable Capital"
 2. Click **Download**
-3. Restart Home Assistant
 
 ### Manual
 
