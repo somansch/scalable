@@ -51,6 +51,8 @@ from .const import (
     TOOL_TRANSACTION,
     TOOL_TRANSACTIONS,
     TOOL_WATCHLIST,
+    TOOL_WEALTH,
+    TOOL_WEALTH_PORTFOLIOS,
     TX_DONE,
     TX_OPEN,
 )
@@ -235,6 +237,25 @@ class FixedTerm:
 
 
 @dataclass(frozen=True, slots=True)
+class Wealth:
+    """One Scalable Wealth portfolio - a managed one - with what its
+    overview says. Scalable gives out no holdings and no history for it."""
+
+    portfolio_id: str
+    name: str
+    kind: str | None
+    """Scalable's classification, "MANAGED" for one."""
+    invested: bool | None
+    value: float | None
+    gain: float | None
+    """The absolute return, in euros."""
+    simple_return: float | None
+    """The simple rate of return as a fraction, 0.05 for 5 %."""
+    time_weighted_return: float | None
+    as_of: datetime | None
+
+
+@dataclass(frozen=True, slots=True)
 class PortfolioGroup:
     """One of the groups the user made in Scalable's app - "Meine Aktien" -
     with its valuation and the positions it holds."""
@@ -288,6 +309,11 @@ class Portfolio:
     credit_used: float | None = None
     """What is drawn on it. The rate and the next interest date are not in
     Scalable's interface."""
+    estimated_taxes: float | None = None
+    """The taxes Scalable estimates on the broker's cash - part of the same
+    answer as the balance."""
+    wealth: tuple[Wealth, ...] = ()
+    """Every Wealth portfolio that is not cancelled - empty without any."""
 
 
 def _overnight(answer: dict[str, Any], history: list[dict[str, Any]]) -> Overnight | None:
@@ -408,6 +434,22 @@ def _fixed_term(item: dict[str, Any]) -> FixedTerm:
         accrued=_number(item.get("currentAccruedGrossInterest")),
         payout=_number(item.get("estimatedPayoutAmount")),
         auto_renewal=item.get("autoRenewalEnabled"),
+    )
+
+
+def _wealth(item: dict[str, Any], overview: dict[str, Any]) -> Wealth:
+    """A listed Wealth portfolio with its overview - the figures None where
+    Scalable has no valuation for it."""
+    return Wealth(
+        portfolio_id=str(item["portfolioId"]),
+        name=item.get("displayName") or overview.get("displayName") or "Wealth",
+        kind=item.get("portfolioType"),
+        invested=item.get("invested"),
+        value=_number(overview.get("valuation")),
+        gain=_number(overview.get("absoluteReturn")),
+        simple_return=_number(overview.get("simpleRateOfReturn")),
+        time_weighted_return=_number(overview.get("timeWeightedReturn")),
+        as_of=_time(overview.get("asOf")),
     )
 
 
@@ -808,6 +850,33 @@ class ScalableCoordinator(DataUpdateCoordinator[Portfolio]):
             found.append(_fixed_term(detail))
         return tuple(found)
 
+    async def _async_wealth(self, session: ScalableSession) -> tuple[Wealth, ...]:
+        """Every Wealth portfolio with its overview. A cancelled one is left
+        out; one Scalable will not value this time keeps its device and
+        reads unknown."""
+        try:
+            listed = (await session.async_call(TOOL_WEALTH_PORTFOLIOS, {})).get("portfolios") or []
+        except ScalableAuthError:
+            raise
+        except ScalableError as err:
+            self._say(f"wealth:{err.code}", "No Wealth portfolios from Scalable (%s)", err)
+            return ()
+        found: list[Wealth] = []
+        for item in listed:
+            if not isinstance(item, dict) or not item.get("portfolioId") or item.get("cancelled"):
+                continue
+            overview: dict[str, Any] = {}
+            try:
+                overview = await session.async_call(
+                    TOOL_WEALTH, {"portfolioId": item["portfolioId"]}
+                )
+            except ScalableAuthError:
+                raise
+            except ScalableError as err:
+                _LOGGER.debug("No overview for Wealth portfolio %s: %s", item["portfolioId"], err)
+            found.append(_wealth(item, overview))
+        return tuple(found)
+
     async def _async_fetch(self, session: ScalableSession, portfolio_id: str) -> Portfolio:
         selected = {"portfolioId": portfolio_id}
         overview = await session.async_call(
@@ -836,6 +905,7 @@ class ScalableCoordinator(DataUpdateCoordinator[Portfolio]):
         overnights = await self._async_overnights(session)
         fixed_terms = await self._async_fixed_terms(session)
         groups, ungrouped = await self._async_groups(session, selected)
+        wealth = await self._async_wealth(session)
 
         # Crypto is left out of the positions on purpose: Scalable lists its whole
         # coin range there, every coin at quantity zero, and coins carry no quote
@@ -875,9 +945,10 @@ class ScalableCoordinator(DataUpdateCoordinator[Portfolio]):
         valuation = overview.get("valuation") or {}
         _LOGGER.debug(
             "Fetched portfolio %s: %d positions, %d watched, %d alerts, %d transactions, "
-            "%d savings plans, %d overnight accounts, %d fixed-term accounts, %d groups",
+            "%d savings plans, %d overnight accounts, %d fixed-term accounts, %d groups, "
+            "%d Wealth portfolios",
             portfolio_id, len(held_items), len(watched), len(alerts), len(history),
-            len(plans), len(overnights), len(fixed_terms), len(groups),
+            len(plans), len(overnights), len(fixed_terms), len(groups), len(wealth),
         )
         return Portfolio(
             portfolio_id=overview.get("portfolioId") or portfolio_id,
@@ -943,6 +1014,8 @@ class ScalableCoordinator(DataUpdateCoordinator[Portfolio]):
             ungrouped=ungrouped,
             credit_line=_number(credit.get("availableCreditLine")),
             credit_used=_number(credit.get("loaned")),
+            estimated_taxes=_number(cash.get("estimatedTaxes")),
+            wealth=wealth,
         )
 
     async def _async_update_data(self) -> Portfolio:

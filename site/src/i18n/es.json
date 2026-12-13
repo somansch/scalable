@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "title": "Scalable Capital para Home Assistant",
+    "description": "Prueba las dos tarjetas de panel de la integración Scalable Capital para Home Assistant: las tarjetas reales, alimentadas por una cuenta de bróker inventada."
+  },
+  "nav": {
+    "label": "Secciones",
+    "try": "Probar las tarjetas en vivo",
+    "install": "Instalación",
+    "theme": "Cambiar entre claro y oscuro",
+    "language": "Idioma de esta página",
+    "docs": "Documentación"
+  },
+  "suggest": {
+    "text": "Esta página también está disponible en español.",
+    "go": "Cambiar",
+    "close": "Cerrar"
+  },
+  "hero": {
+    "eyebrow": "Integración para Home Assistant",
+    "title_before": "Tu cartera de Scalable Capital, ",
+    "title_em": "en tu panel",
+    "title_after": ".",
+    "lede": "Posiciones, watchlist, alertas de precio, planes de ahorro y transacciones como sensores, y dos tarjetas que se leen como la propia web app de Scalable. La integración solo lee.",
+    "marketplace": "Abrir en el Marketplace",
+    "reasons": [
+      [
+        "5 pestañas",
+        "Una tarjeta como la web app",
+        "Resumen, planes de ahorro, alertas de precio, Insights y transacciones, con el mismo selector de periodo y una página por valor y por orden."
+      ],
+      [
+        "1 línea",
+        "Una cinta para lo alto de un panel",
+        "Las posiciones y la watchlist como cinta en movimiento, fila compacta o carrusel. Un clic abre el valor en una ventana emergente."
+      ],
+      [
+        "€ + %",
+        "Saber lo que ha rendido una posición",
+        "Valor, valor de compra, precio medio y rentabilidad no realizada de cada posición, calculados a partir de las transacciones."
+      ],
+      [
+        "4 productos",
+        "También ahorro y crédito",
+        "La cuenta de ahorro, cada depósito a plazo fijo y la línea de crédito, como sensores y como páginas de la tarjeta junto al bróker."
+      ],
+      [
+        "Sensores",
+        "Usa las cifras donde quieras",
+        "Cada valor es un sensor corriente: los gráficos de historial, las estadísticas, las plantillas y las automatizaciones funcionan como con cualquier otro."
+      ],
+      [
+        "Solo lectura",
+        "Mira, nada más",
+        "La integración solo llama a herramientas que la propia Scalable declara de solo lectura. No puede comprar, vender ni cancelar nada."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Zona de pruebas",
+    "title": "Cambia algo. Mueve el mercado. Mira cómo lo sigue.",
+    "text": "A la izquierda está el editor visual propio de cada tarjeta, con todas las opciones que tiene – sin YAML y sin card-mod. La segunda pestaña es la cuenta: cómo se mueve hoy el mercado, qué productos tiene la cuenta y qué hacen las tarjetas cuando Scalable pide iniciar sesión de nuevo.",
+    "tab_editor": "Editor de la tarjeta",
+    "tab_station": "Cuenta",
+    "edit": "Editor de",
+    "editor_hint": "Estos son los editores propios de las tarjetas, tal como los muestra Home Assistant. Las imágenes que subas se quedan en tu navegador.",
+    "wrong": "Qué está pasando",
+    "market": "El mercado de hoy",
+    "products": "La cuenta tiene",
+    "product_overnight": "Cuenta de ahorro",
+    "product_fixed": "Depósito a plazo fijo",
+    "product_credit": "Crédito",
+    "product_wealth": "Wealth",
+    "products_hint": "Un producto que la cuenta no tiene desaparece del desplegable de la tarjeta.",
+    "ha_language": "Idioma de Home Assistant",
+    "tip": "Haz clic en un valor: se abre su propia página, con su gráfico y tu posición.",
+    "yaml_head": "Lo que guarda el panel",
+    "reset": "Restablecer",
+    "copy": "Copiar",
+    "yaml_note": "Solo lo que has cambiado. Todo lo demás sigue los valores predeterminados de la tarjeta, de modo que una versión posterior pueda mejorarlos.",
+    "note": "Las tarjetas de esta página son el archivo que entrega la integración. La cuenta, las empresas, los precios y las noticias que hay detrás son inventados."
+  },
+  "scenarios": {
+    "ok": [
+      "Nada especial",
+      "Scalable responde y las cifras están al día."
+    ],
+    "sign_in": [
+      "Hace falta iniciar sesión",
+      "Scalable ha cerrado la sesión. Las tarjetas conservan las últimas cifras, y la hora de actualización y el símbolo de actualización se ponen en rojo."
+    ]
+  },
+  "install": {
+    "eyebrow": "Instalar",
+    "title": "Cuatro pasos hasta las tarjetas.",
+    "steps": [
+      [
+        "Activa Scalable MCP",
+        "En la versión web de Scalable, en Perfil → Seguridad → Agentic Investing. Pon su nivel de acceso en solo lectura."
+      ],
+      [
+        "Instala la integración",
+        "A través del Marketplace (HACS) o a mano. Después reinicia Home Assistant."
+      ],
+      [
+        "Añade la integración",
+        "{settings} → {devices_services} → {add_integration}: busca Scalable Capital, da un nombre a la entrada e inicia sesión en Scalable."
+      ],
+      [
+        "Pon las tarjetas en un panel",
+        "{add_card} → Scalable Capital o Scalable Capital Ticker. Todo lo de esta página se ajusta en sus editores visuales."
+      ]
+    ],
+    "docs": "Leer la documentación"
+  },
+  "foot": {
+    "unofficial": "No oficial.",
+    "disclaimer": "Sin afiliación, respaldo ni soporte de Scalable Capital. «Scalable» y su logotipo son marcas de Scalable Capital GmbH.",
+    "simulated": "La cuenta de esta página es inventada: las empresas, los precios y las noticias son ficticios. Ningún dato sale de tu navegador."
+  },
+  "client": {
+    "copied": "Copiado"
+  },
+  "docs": {
+    "groups": {
+      "start": "Primeros pasos",
+      "features": "Funciones",
+      "entities": "Entidades",
+      "automations": "Automatizaciones",
+      "card": "Tarjetas de panel",
+      "help": "Ayuda"
+    },
+    "menu": "Documentación",
+    "on_this_page": "En esta página",
+    "prev": "Anterior",
+    "next": "Siguiente"
+  }
+}

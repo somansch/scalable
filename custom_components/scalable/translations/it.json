@@ -124,6 +124,9 @@
       "cash": {
         "name": "Liquidità"
       },
+      "estimated_taxes": {
+        "name": "Imposte stimate"
+      },
       "securities": {
         "name": "Titoli"
       },
@@ -249,6 +252,18 @@
       },
       "credit_available": {
         "name": "Credito disponibile"
+      },
+      "wealth_value": {
+        "name": "Valore"
+      },
+      "wealth_return": {
+        "name": "Rendimento"
+      },
+      "wealth_return_pct": {
+        "name": "Rendimento %"
+      },
+      "wealth_time_weighted_return": {
+        "name": "Rendimento ponderato per il tempo"
       },
       "last_update": {
         "name": "Ultimo aggiornamento"

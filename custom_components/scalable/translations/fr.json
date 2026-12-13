@@ -124,6 +124,9 @@
       "cash": {
         "name": "Solde"
       },
+      "estimated_taxes": {
+        "name": "Impôts estimés"
+      },
       "securities": {
         "name": "Titres"
       },
@@ -249,6 +252,18 @@
       },
       "credit_available": {
         "name": "Crédit disponible"
+      },
+      "wealth_value": {
+        "name": "Valeur"
+      },
+      "wealth_return": {
+        "name": "Rendement"
+      },
+      "wealth_return_pct": {
+        "name": "Rendement %"
+      },
+      "wealth_time_weighted_return": {
+        "name": "Rendement pondéré dans le temps"
       },
       "last_update": {
         "name": "Dernière mise à jour"

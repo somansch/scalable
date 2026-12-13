@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "title": "Scalable Capital voor Home Assistant",
+    "description": "Probeer de twee dashboardkaarten van de Scalable Capital-integratie voor Home Assistant: de echte kaarten, gevoed door een verzonnen brokerrekening."
+  },
+  "nav": {
+    "label": "Onderdelen",
+    "try": "Kaarten live uitproberen",
+    "install": "Installatie",
+    "theme": "Wisselen tussen licht en donker",
+    "language": "Taal van deze pagina",
+    "docs": "Documentatie"
+  },
+  "suggest": {
+    "text": "Deze pagina is er ook in het Nederlands.",
+    "go": "Wisselen",
+    "close": "Sluiten"
+  },
+  "hero": {
+    "eyebrow": "Home Assistant-integratie",
+    "title_before": "Je Scalable Capital-portefeuille, ",
+    "title_em": "op je dashboard",
+    "title_after": ".",
+    "lede": "Posities, watchlist, prijsalarmen, spaarplannen en transacties als sensoren, en twee kaarten die lezen als de web-app van Scalable zelf. De integratie leest alleen.",
+    "marketplace": "Openen in de Marketplace",
+    "reasons": [
+      [
+        "5 tabbladen",
+        "Een kaart zoals de web-app",
+        "Overzicht, Spaarplannen, Prijsalarmen, Insights en Transacties, met dezelfde periodeschakelaar en een pagina per effect en per order."
+      ],
+      [
+        "1 regel",
+        "Een ticker voor boven aan een dashboard",
+        "De posities en de watchlist als lopende ticker, compacte regel of carrousel. Een klik opent het effect in een pop-up."
+      ],
+      [
+        "€ + %",
+        "Weten wat een positie heeft opgeleverd",
+        "Waarde, aankoopwaarde, gemiddelde koers en ongerealiseerd rendement voor elke positie, berekend uit de transacties."
+      ],
+      [
+        "4 producten",
+        "Ook spaargeld en krediet",
+        "De spaarrekening, elk termijndeposito en de kredietlijn, als sensoren en als pagina's van de kaart naast de broker."
+      ],
+      [
+        "Sensoren",
+        "Gebruik de cijfers overal",
+        "Elke waarde is een gewone sensor: geschiedenisgrafieken, statistieken, templates en automatiseringen werken zoals bij elke andere."
+      ],
+      [
+        "Alleen lezen",
+        "Ze kijkt, meer niet",
+        "De integratie roept alleen tools aan die Scalable zelf als alleen-lezen aanmerkt. Kopen, verkopen of annuleren kan ze niet."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Speeltuin",
+    "title": "Pas ze aan. Beweeg de markt. Kijk hoe ze volgen.",
+    "text": "Links staat de eigen visuele editor van elke kaart, met elke optie die ze heeft – zonder YAML en zonder card-mod. Het tweede tabblad is de rekening: hoe de markt vandaag beweegt, welke producten de rekening heeft en wat de kaarten doen wanneer Scalable vraagt om opnieuw in te loggen.",
+    "tab_editor": "Kaarteditor",
+    "tab_station": "Rekening",
+    "edit": "Editor van",
+    "editor_hint": "Dit zijn de eigen editors van de kaarten, zoals Home Assistant ze toont. Geüploade afbeeldingen blijven in je browser.",
+    "wrong": "Wat er aan de hand is",
+    "market": "De markt vandaag",
+    "products": "De rekening heeft",
+    "product_overnight": "Spaarrekening",
+    "product_fixed": "Termijndeposito",
+    "product_credit": "Krediet",
+    "product_wealth": "Wealth",
+    "products_hint": "Een product dat de rekening niet heeft, verdwijnt uit de keuzelijst van de kaart.",
+    "ha_language": "Taal van Home Assistant",
+    "tip": "Klik op een effect: de eigen pagina ervan opent, met de grafiek en je positie.",
+    "yaml_head": "Wat het dashboard opslaat",
+    "reset": "Terugzetten",
+    "copy": "Kopiëren",
+    "yaml_note": "Alleen wat je hebt gewijzigd. Al het andere volgt de standaardwaarden van de kaart, zodat een latere versie die kan verbeteren.",
+    "note": "De kaarten op deze pagina zijn het bestand dat de integratie meelevert. De rekening, de bedrijven, de koersen en het nieuws erachter zijn verzonnen."
+  },
+  "scenarios": {
+    "ok": [
+      "Niets bijzonders",
+      "Scalable antwoordt en de cijfers zijn vers."
+    ],
+    "sign_in": [
+      "Inloggen nodig",
+      "Scalable heeft de aanmelding beëindigd. De kaarten houden de laatste cijfers, en het tijdstip van de update en het vernieuwsymbool worden rood."
+    ]
+  },
+  "install": {
+    "eyebrow": "Installeren",
+    "title": "Vier stappen tot de kaarten.",
+    "steps": [
+      [
+        "Scalable MCP inschakelen",
+        "In de webversie van Scalable, onder Profiel → Beveiliging → Agentic Investing. Zet het toegangsniveau op alleen-lezen."
+      ],
+      [
+        "De integratie installeren",
+        "Via de Marketplace (HACS) of met de hand. Start Home Assistant daarna opnieuw op."
+      ],
+      [
+        "De integratie toevoegen",
+        "{settings} → {devices_services} → {add_integration}: zoek naar Scalable Capital, geef het item een naam en log in bij Scalable."
+      ],
+      [
+        "De kaarten op een dashboard zetten",
+        "{add_card} → Scalable Capital of Scalable Capital Ticker. Alles op deze pagina stel je in hun visuele editors in."
+      ]
+    ],
+    "docs": "Lees de documentatie"
+  },
+  "foot": {
+    "unofficial": "Onofficieel.",
+    "disclaimer": "Niet verbonden met, goedgekeurd door of ondersteund door Scalable Capital. “Scalable” en het bijbehorende logo zijn handelsmerken van Scalable Capital GmbH.",
+    "simulated": "De rekening op deze pagina is verzonnen: de bedrijven, de koersen en het nieuws zijn bedacht. Er verlaten geen gegevens je browser."
+  },
+  "client": {
+    "copied": "Gekopieerd"
+  },
+  "docs": {
+    "groups": {
+      "start": "Aan de slag",
+      "features": "Functies",
+      "entities": "Entiteiten",
+      "automations": "Automatiseringen",
+      "card": "Dashboardkaarten",
+      "help": "Hulp"
+    },
+    "menu": "Documentatie",
+    "on_this_page": "Op deze pagina",
+    "prev": "Vorige",
+    "next": "Volgende"
+  }
+}

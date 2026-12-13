@@ -2,6 +2,21 @@
 
 All notable changes to this integration are documented here.
 
+## v3.1.0
+
+### Added
+- **Scalable Wealth.** A Wealth portfolio - one Scalable manages - becomes a device of its own in a new group **Wealth**, with four sensors: its value, its return in euros, the simple rate of return and the time-weighted return in percent. The Scalable card offers each one in its product dropdown, with a page of its own: the value, what it has made, both rates of return and the day Scalable valued it. **Wealth** under **Settings → General** takes it off the card, and **Layout → General** has its symbol, its name and its figure. A cancelled portfolio gets no device.
+- **Estimated taxes.** A sensor on the broker's device with the taxes Scalable estimates - a figure that comes with the cash balance.
+- **The refresh action answers with both.** `scalable.refresh` returns `estimated_taxes` with the portfolio and a list `wealth`.
+- **A website with the documentation and a live demo.** [somansch.github.io/scalable](https://somansch.github.io/scalable/) has both cards to try in the browser, on a made-up account and with their real editors, and the documentation in six languages. The README is short now and points there.
+
+### Changed
+- **Group and device names follow Home Assistant's language.** The groups on the integration page - **Overnight savings**, **Broker · Stocks** and the others - and the devices of the watchlist, the price alerts and the credit line are named in the language Home Assistant is set to: German, French, Italian, Spanish or Dutch, and English otherwise. A group that still carries its starting title is retitled when the integration loads; one you renamed is left alone.
+- **Two more of Scalable's tools are read.** The list of tools the integration may call grows from eighteen to twenty, by the two for Wealth. Like the others they are checked at every start to be declared read-only by Scalable - see [Reading only](https://somansch.github.io/scalable/docs/reading-only/).
+
+### Fixed
+- **Dutch: the editor's second part is called Opmaak.** It was headed *Layout* while its tooltips pointed to *Opmaak*.
+
 ## v3.0.1
 
 ### Fixed

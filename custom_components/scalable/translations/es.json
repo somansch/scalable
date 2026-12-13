@@ -124,6 +124,9 @@
       "cash": {
         "name": "Saldo"
       },
+      "estimated_taxes": {
+        "name": "Impuestos estimados"
+      },
       "securities": {
         "name": "Valores"
       },
@@ -249,6 +252,18 @@
       },
       "credit_available": {
         "name": "Crédito disponible"
+      },
+      "wealth_value": {
+        "name": "Valor"
+      },
+      "wealth_return": {
+        "name": "Rentabilidad"
+      },
+      "wealth_return_pct": {
+        "name": "Rentabilidad %"
+      },
+      "wealth_time_weighted_return": {
+        "name": "Rentabilidad ponderada por tiempo"
       },
       "last_update": {
         "name": "Última actualización"

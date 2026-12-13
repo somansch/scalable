@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "title": "Scalable Capital per Home Assistant",
+    "description": "Prova le due schede per dashboard dell'integrazione Scalable Capital per Home Assistant: le schede vere, alimentate da un conto broker inventato."
+  },
+  "nav": {
+    "label": "Sezioni",
+    "try": "Prova le schede dal vivo",
+    "install": "Installazione",
+    "theme": "Passa da chiaro a scuro",
+    "language": "Lingua di questa pagina",
+    "docs": "Documentazione"
+  },
+  "suggest": {
+    "text": "Questa pagina è disponibile anche in italiano.",
+    "go": "Cambia",
+    "close": "Chiudi"
+  },
+  "hero": {
+    "eyebrow": "Integrazione per Home Assistant",
+    "title_before": "Il tuo portafoglio Scalable Capital, ",
+    "title_em": "sulla tua dashboard",
+    "title_after": ".",
+    "lede": "Posizioni, watchlist, avvisi di prezzo, piani di accumulo e transazioni come sensori, e due schede che si leggono come la web app di Scalable. L'integrazione legge soltanto.",
+    "marketplace": "Apri nel Marketplace",
+    "reasons": [
+      [
+        "5 sezioni",
+        "Una scheda come la web app",
+        "Panoramica, Piani di accumulo, Avvisi di prezzo, Insights e Transazioni, con lo stesso selettore del periodo e una pagina per ogni titolo e per ogni ordine."
+      ],
+      [
+        "1 riga",
+        "Un ticker per la cima di una dashboard",
+        "Le posizioni e la watchlist come nastro scorrevole, riga compatta o carosello. Un clic apre il titolo in una finestra."
+      ],
+      [
+        "€ + %",
+        "Sapere quanto ha reso una posizione",
+        "Valore, valore d'acquisto, prezzo medio e rendimento non realizzato per ogni posizione, calcolati dalle transazioni."
+      ],
+      [
+        "4 prodotti",
+        "Anche risparmi e credito",
+        "Il conto deposito, ogni deposito vincolato e la linea di credito, come sensori e come pagine della scheda accanto al broker."
+      ],
+      [
+        "Sensori",
+        "Usa le cifre ovunque",
+        "Ogni valore è un normale sensore: grafici della cronologia, statistiche, template e automazioni funzionano come con qualsiasi altro."
+      ],
+      [
+        "Sola lettura",
+        "Guarda, niente di più",
+        "L'integrazione chiama solo strumenti che Scalable stessa dichiara di sola lettura. Non può comprare, vendere né annullare nulla."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Area di prova",
+    "title": "Modificala. Muovi il mercato. Guardala seguire.",
+    "text": "A sinistra c'è l'editor visuale di ciascuna scheda, con tutte le opzioni che ha – niente YAML e niente card-mod. La seconda sezione è il conto: come si muove oggi il mercato, quali prodotti ha il conto e che cosa fanno le schede quando Scalable chiede un nuovo accesso.",
+    "tab_editor": "Editor della scheda",
+    "tab_station": "Conto",
+    "edit": "Editor di",
+    "editor_hint": "Questi sono gli editor delle schede, così come li mostra Home Assistant. Le immagini caricate restano nel tuo browser.",
+    "wrong": "Che cosa succede",
+    "market": "Il mercato di oggi",
+    "products": "Il conto ha",
+    "product_overnight": "Conto deposito",
+    "product_fixed": "Deposito vincolato",
+    "product_credit": "Credito",
+    "product_wealth": "Wealth",
+    "products_hint": "Un prodotto che il conto non ha scompare dal menu a tendina della scheda.",
+    "ha_language": "Lingua di Home Assistant",
+    "tip": "Fai clic su un titolo: si apre la sua pagina, con il grafico e la tua posizione.",
+    "yaml_head": "Che cosa salva la dashboard",
+    "reset": "Ripristina",
+    "copy": "Copia",
+    "yaml_note": "Solo ciò che hai modificato. Tutto il resto segue i valori predefiniti della scheda, così una versione successiva può migliorarli.",
+    "note": "Le schede di questa pagina sono il file che l'integrazione distribuisce. Il conto, le società, i prezzi e le notizie che ci stanno dietro sono inventati."
+  },
+  "scenarios": {
+    "ok": [
+      "Niente di particolare",
+      "Scalable risponde e le cifre sono aggiornate."
+    ],
+    "sign_in": [
+      "Serve un nuovo accesso",
+      "Scalable ha terminato l'accesso. Le schede mantengono le ultime cifre, e l'ora dell'aggiornamento e il simbolo di aggiornamento diventano rossi."
+    ]
+  },
+  "install": {
+    "eyebrow": "Installare",
+    "title": "Quattro passi fino alle schede.",
+    "steps": [
+      [
+        "Attiva Scalable MCP",
+        "Nella versione web di Scalable, in Profilo → Sicurezza → Agentic Investing. Imposta il livello di accesso su sola lettura."
+      ],
+      [
+        "Installa l'integrazione",
+        "Tramite il Marketplace (HACS) o a mano. Poi riavvia Home Assistant."
+      ],
+      [
+        "Aggiungi l'integrazione",
+        "{settings} → {devices_services} → {add_integration}: cerca Scalable Capital, dai un nome alla voce e accedi a Scalable."
+      ],
+      [
+        "Metti le schede su una dashboard",
+        "{add_card} → Scalable Capital o Scalable Capital Ticker. Tutto ciò che vedi in questa pagina si imposta nei loro editor visuali."
+      ]
+    ],
+    "docs": "Leggi la documentazione"
+  },
+  "foot": {
+    "unofficial": "Non ufficiale.",
+    "disclaimer": "Non affiliato a Scalable Capital, né da essa approvato o supportato. «Scalable» e il relativo logo sono marchi di Scalable Capital GmbH.",
+    "simulated": "Il conto di questa pagina è inventato: le società, i prezzi e le notizie sono di fantasia. Nessun dato lascia il tuo browser."
+  },
+  "client": {
+    "copied": "Copiato"
+  },
+  "docs": {
+    "groups": {
+      "start": "Per iniziare",
+      "features": "Funzioni",
+      "entities": "Entità",
+      "automations": "Automazioni",
+      "card": "Schede per dashboard",
+      "help": "Aiuto"
+    },
+    "menu": "Documentazione",
+    "on_this_page": "In questa pagina",
+    "prev": "Precedente",
+    "next": "Successivo"
+  }
+}

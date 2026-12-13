@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "title": "Scalable Capital pour Home Assistant",
+    "description": "Essayez les deux cartes de tableau de bord de l'intégration Scalable Capital pour Home Assistant : les vraies cartes, alimentées par un compte de courtage inventé."
+  },
+  "nav": {
+    "label": "Sections",
+    "try": "Essayer les cartes en direct",
+    "install": "Installation",
+    "theme": "Basculer entre clair et sombre",
+    "language": "Langue de cette page",
+    "docs": "Documentation"
+  },
+  "suggest": {
+    "text": "Cette page existe aussi en français.",
+    "go": "Changer",
+    "close": "Fermer"
+  },
+  "hero": {
+    "eyebrow": "Intégration Home Assistant",
+    "title_before": "Votre portefeuille Scalable Capital, ",
+    "title_em": "sur votre tableau de bord",
+    "title_after": ".",
+    "lede": "Positions, watchlist, alertes de prix, plans d'épargne et transactions sous forme de capteurs, et deux cartes qui se lisent comme la web app de Scalable. L'intégration ne fait que lire.",
+    "marketplace": "Ouvrir dans le Marketplace",
+    "reasons": [
+      [
+        "5 onglets",
+        "Une carte comme la web app",
+        "Aperçu, plans d'épargne, alertes de prix, Insights et transactions, avec le même sélecteur de période et une page par titre et par ordre."
+      ],
+      [
+        "1 ligne",
+        "Un bandeau pour le haut d'un tableau de bord",
+        "Les positions et la watchlist en bandeau défilant, en ligne compacte ou en carrousel. Un clic ouvre le titre dans une fenêtre."
+      ],
+      [
+        "€ + %",
+        "Savoir ce qu'une position a rapporté",
+        "Valeur, valeur d'achat, cours moyen et rendement latent pour chaque position, calculés à partir des transactions."
+      ],
+      [
+        "4 produits",
+        "L'épargne et le crédit aussi",
+        "Le compte épargne, chaque dépôt à terme et la ligne de crédit, sous forme de capteurs et de pages de la carte, à côté du broker."
+      ],
+      [
+        "Capteurs",
+        "Utiliser les chiffres partout",
+        "Chaque valeur est un simple capteur : graphiques d'historique, statistiques, templates et automatisations fonctionnent comme avec n'importe quel autre."
+      ],
+      [
+        "Lecture seule",
+        "Elle regarde, rien de plus",
+        "L'intégration n'appelle que des outils que Scalable déclare lui-même en lecture seule. Elle ne peut rien acheter, vendre ni annuler."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Terrain d'essai",
+    "title": "Modifiez-les. Faites bouger le marché. Regardez-les suivre.",
+    "text": "À gauche se trouve l'éditeur visuel propre à chaque carte, avec toutes ses options – sans YAML et sans card-mod. Le second onglet est le compte : comment le marché évolue aujourd'hui, quels produits le compte possède, et ce que font les cartes quand Scalable demande une nouvelle connexion.",
+    "tab_editor": "Éditeur de carte",
+    "tab_station": "Compte",
+    "edit": "Éditeur de",
+    "editor_hint": "Ce sont les éditeurs propres aux cartes, tels que Home Assistant les affiche. Les images téléversées restent dans votre navigateur.",
+    "wrong": "Ce qui se passe",
+    "market": "Le marché aujourd'hui",
+    "products": "Le compte possède",
+    "product_overnight": "Compte épargne",
+    "product_fixed": "Dépôt à terme",
+    "product_credit": "Crédit",
+    "product_wealth": "Wealth",
+    "products_hint": "Un produit que le compte ne possède pas disparaît du menu déroulant de la carte.",
+    "ha_language": "Langue de Home Assistant",
+    "tip": "Cliquez sur un titre : sa propre page s'ouvre, avec son graphique et votre position.",
+    "yaml_head": "Ce que le tableau de bord enregistre",
+    "reset": "Réinitialiser",
+    "copy": "Copier",
+    "yaml_note": "Seulement ce que vous avez modifié. Tout le reste suit les valeurs par défaut de la carte, pour qu'une version ultérieure puisse les améliorer.",
+    "note": "Les cartes de cette page sont le fichier que l'intégration livre. Le compte, les entreprises, les cours et les actualités qui les alimentent sont inventés."
+  },
+  "scenarios": {
+    "ok": [
+      "Rien de particulier",
+      "Scalable répond et les chiffres sont à jour."
+    ],
+    "sign_in": [
+      "Connexion requise",
+      "Scalable a mis fin à la connexion. Les cartes gardent les derniers chiffres, et l'heure de mise à jour et le symbole d'actualisation passent au rouge."
+    ]
+  },
+  "install": {
+    "eyebrow": "Installer",
+    "title": "Quatre étapes jusqu'aux cartes.",
+    "steps": [
+      [
+        "Activer Scalable MCP",
+        "Dans la version web de Scalable, sous Profil → Sécurité → Agentic Investing. Réglez son niveau d'accès sur la lecture seule."
+      ],
+      [
+        "Installer l'intégration",
+        "Via le Marketplace (HACS), ou à la main. Redémarrez ensuite Home Assistant."
+      ],
+      [
+        "Ajouter l'intégration",
+        "{settings} → {devices_services} → {add_integration} : cherchez Scalable Capital, donnez un nom à l'entrée et connectez-vous à Scalable."
+      ],
+      [
+        "Placer les cartes sur un tableau de bord",
+        "{add_card} → Scalable Capital ou Scalable Capital Ticker. Tout ce que montre cette page se règle dans leurs éditeurs visuels."
+      ]
+    ],
+    "docs": "Lire la documentation"
+  },
+  "foot": {
+    "unofficial": "Non officiel.",
+    "disclaimer": "Sans lien avec Scalable Capital, ni approuvé ni pris en charge par Scalable Capital. « Scalable » et son logo sont des marques de Scalable Capital GmbH.",
+    "simulated": "Le compte de cette page est inventé : les entreprises, les cours et les actualités sont fictifs. Aucune donnée ne quitte votre navigateur."
+  },
+  "client": {
+    "copied": "Copié"
+  },
+  "docs": {
+    "groups": {
+      "start": "Premiers pas",
+      "features": "Fonctionnalités",
+      "entities": "Entités",
+      "automations": "Automatisations",
+      "card": "Cartes de tableau de bord",
+      "help": "Aide"
+    },
+    "menu": "Documentation",
+    "on_this_page": "Sur cette page",
+    "prev": "Précédent",
+    "next": "Suivant"
+  }
+}

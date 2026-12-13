@@ -86,6 +86,10 @@ TOOL_PROFILE = "get_account_profile"
 # Scalable's "Market Insights": an AI summary of the news about one security
 # and the headlines it was made from, in English or German only.
 TOOL_NEWS = "get_security_news"
+# Scalable Wealth, the managed portfolios beside the broker: which there are,
+# and what each is worth and has made. No holdings and no history are offered.
+TOOL_WEALTH_PORTFOLIOS = "list_wealth_portfolios"
+TOOL_WEALTH = "get_wealth_overview"
 NEWS_LOCALES = ("en_US", "de_DE")
 # The summary changes about once a day; an hour between two readings of the
 # same security keeps a dashboard that is opened often cheap.
@@ -110,6 +114,8 @@ READ_TOOLS = frozenset(
         TOOL_TRANSACTION,
         TOOL_SAVINGS_PLANS,
         TOOL_NEWS,
+        TOOL_WEALTH_PORTFOLIOS,
+        TOOL_WEALTH,
     }
 )
 

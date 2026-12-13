@@ -124,6 +124,9 @@
       "cash": {
         "name": "Guthaben"
       },
+      "estimated_taxes": {
+        "name": "Geschätzte Steuern"
+      },
       "securities": {
         "name": "Wertpapiere"
       },
@@ -249,6 +252,18 @@
       },
       "credit_available": {
         "name": "Credit verfügbar"
+      },
+      "wealth_value": {
+        "name": "Wert"
+      },
+      "wealth_return": {
+        "name": "Rendite"
+      },
+      "wealth_return_pct": {
+        "name": "Rendite %"
+      },
+      "wealth_time_weighted_return": {
+        "name": "Zeitgewichtete Rendite"
       },
       "last_update": {
         "name": "Letzte Aktualisierung"

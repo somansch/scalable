@@ -84,6 +84,12 @@
       edGroupByGroupsHelp: "The groups made in Scalable's app, each folded to its name and value, with what lies outside them under Ungrouped. Switching this on switches Group by kind off; with neither, the positions stand in one list.",
       productFixed: "Fixed-term deposit",
       productCredit: "Credit",
+      productWealth: "Wealth",
+      wealthValue: "Value",
+      wealthReturn: "Return",
+      wealthSimpleReturn: "Simple return",
+      wealthTimeWeighted: "Time-weighted return",
+      wealthValued: "Valued",
       creditUsed: "Used",
       creditAvailable: "Available",
       creditLine: "Credit line",
@@ -621,6 +627,12 @@
       edGroupByGroupsHelp: "Die in der Scalable-App angelegten Gruppen, jede eingeklappt auf Name und Wert, mit dem, was außerhalb liegt, unter Nicht zugeordnet. Einschalten schaltet Nach Art gruppieren aus; ohne beides stehen die Positionen in einer Liste.",
       productFixed: "Festgeld",
       productCredit: "Credit",
+      productWealth: "Wealth",
+      wealthValue: "Wert",
+      wealthReturn: "Rendite",
+      wealthSimpleReturn: "Einfache Rendite",
+      wealthTimeWeighted: "Zeitgewichtete Rendite",
+      wealthValued: "Bewertet am",
       creditUsed: "Genutzt",
       creditAvailable: "Verfügbar",
       creditLine: "Kreditlinie",
@@ -1158,6 +1170,12 @@
       edGroupByGroupsHelp: "Les groupes créés dans l'application Scalable, chacun replié sur son nom et sa valeur, avec ce qui reste en dehors sous Hors groupe. L'activer désactive Grouper par type ; sans les deux, les positions forment une seule liste.",
       productFixed: "Dépôt à terme",
       productCredit: "Crédit",
+      productWealth: "Wealth",
+      wealthValue: "Valeur",
+      wealthReturn: "Rendement",
+      wealthSimpleReturn: "Rendement simple",
+      wealthTimeWeighted: "Rendement pondéré dans le temps",
+      wealthValued: "Valorisé le",
       creditUsed: "Utilisé",
       creditAvailable: "Disponible",
       creditLine: "Ligne de crédit",
@@ -1695,6 +1713,12 @@
       edGroupByGroupsHelp: "I gruppi creati nell'app Scalable, ciascuno ripiegato su nome e valore, con ciò che resta fuori sotto Non raggruppati. Attivarlo disattiva Raggruppa per tipo; senza entrambi, le posizioni stanno in un unico elenco.",
       productFixed: "Deposito vincolato",
       productCredit: "Credito",
+      productWealth: "Wealth",
+      wealthValue: "Valore",
+      wealthReturn: "Rendimento",
+      wealthSimpleReturn: "Rendimento semplice",
+      wealthTimeWeighted: "Rendimento ponderato per il tempo",
+      wealthValued: "Valutato il",
       creditUsed: "Utilizzato",
       creditAvailable: "Disponibile",
       creditLine: "Linea di credito",
@@ -2232,6 +2256,12 @@
       edGroupByGroupsHelp: "Los grupos creados en la app de Scalable, cada uno plegado a su nombre y valor, con lo que queda fuera bajo Sin grupo. Activarlo desactiva Agrupar por tipo; sin ambos, las posiciones forman una sola lista.",
       productFixed: "Depósito a plazo fijo",
       productCredit: "Crédito",
+      productWealth: "Wealth",
+      wealthValue: "Valor",
+      wealthReturn: "Rentabilidad",
+      wealthSimpleReturn: "Rentabilidad simple",
+      wealthTimeWeighted: "Rentabilidad ponderada por tiempo",
+      wealthValued: "Valorado el",
       creditUsed: "Utilizado",
       creditAvailable: "Disponible",
       creditLine: "Línea de crédito",
@@ -2769,6 +2799,12 @@
       edGroupByGroupsHelp: "De groepen die in de Scalable-app zijn gemaakt, elk ingeklapt tot naam en waarde, met wat erbuiten valt onder Niet gegroepeerd. Inschakelen schakelt Groeperen op soort uit; zonder beide staan de posities in één lijst.",
       productFixed: "Termijndeposito",
       productCredit: "Krediet",
+      productWealth: "Wealth",
+      wealthValue: "Waarde",
+      wealthReturn: "Rendement",
+      wealthSimpleReturn: "Enkelvoudig rendement",
+      wealthTimeWeighted: "Tijdgewogen rendement",
+      wealthValued: "Gewaardeerd op",
       creditUsed: "Gebruikt",
       creditAvailable: "Beschikbaar",
       creditLine: "Kredietlijn",
@@ -2908,7 +2944,7 @@
 
       edPanelSettings: "Instellingen",
       edPanelSettingsDesc: "Algemeen, inhoud en lijst",
-      edPanelLayout: "Layout",
+      edPanelLayout: "Opmaak",
       edPanelLayoutDesc: "Algemeen, grafiek en lijst",
       edGroupGeneral: "Algemeen",
       edGroupContent: "Inhoud",
@@ -2996,7 +3032,7 @@
       rowClickDetail: "Opent de detailpagina",
       rowClickNone: "Niets",
       edDivider: "Lijn tussen items tonen",
-      edDividerHelp: "Een dunne lijn tussen twee items. Het uiterlijk staat onder Layout → Lijst.",
+      edDividerHelp: "Een dunne lijn tussen twee items. Het uiterlijk staat onder Opmaak → Lijst.",
       edRowLogo: "Symbool",
       edRowLogoHelp: "Het logo van het effect. Waar er geen is, een rond symbool met de eerste letter.",
       edRowValue: "Waarde van de positie",
@@ -3287,6 +3323,7 @@
     product_overnight: true,
     product_fixed: true,
     product_credit: true,
+    product_wealth: true,
     default_product: "broker",
     // The overnight page lists the account's transactions under its
     // figures; the fixed-term page draws the ring through the term.
@@ -3306,6 +3343,7 @@
     overnight_icon: "mdi:piggy-bank",
     fixed_icon: "mdi:safe",
     credit_icon: "mdi:wallet-plus",
+    wealth_icon: "mdi:chart-box",
     broker_show_head: true,
     broker_show_icon: true,
     overnight_show_head: true,
@@ -3314,6 +3352,8 @@
     fixed_show_icon: true,
     credit_show_head: true,
     credit_show_icon: true,
+    wealth_show_head: true,
+    wealth_show_icon: true,
     // The tab line of Scalable's web app. Overview is always there; the
     // other four each have a switch.
     show_tabs: true,
@@ -3393,6 +3433,8 @@
     ...look("fixed_sub"),
     ...look("credit_name", { credit_icon_background_color: "" }),
     ...look("credit_total", { credit_total_bold: true }),
+    ...look("wealth_name", { wealth_icon_background_color: "" }),
+    ...look("wealth_total", { wealth_total_bold: true }),
     // The bar of the credit line: its colour and its thickness.
     credit_bar_color: "",
     credit_bar_height: "",
@@ -4968,7 +5010,7 @@
       if (product.startsWith("overnight")) {
         return config.overnight_show_tab_transactions === false ? ["overview"] : ["overview", "transactions"];
       }
-      if (product.startsWith("fixed:") || product === "credit") return ["overview"];
+      if (product.startsWith("fixed:") || product.startsWith("wealth:") || product === "credit") return ["overview"];
       const tabs = ["overview"];
       if (config.show_tab_savings) tabs.push("savings");
       if (config.show_tab_alerts) tabs.push("alerts");
@@ -5092,6 +5134,9 @@
       } else if (product.startsWith("fixed:")) {
         this._detail = null;
         html = this._fixedTermHtml(str, product.slice(6));
+      } else if (product.startsWith("wealth:")) {
+        this._detail = null;
+        html = this._wealthHtml(str, product.slice(7));
       } else if (product === "credit") {
         this._detail = null;
         html = this._creditHtml(str);
@@ -5278,6 +5323,9 @@
           label: [account.name || str.productFixed, term].filter(Boolean).join(" · "),
         });
       }
+      for (const portfolio of config.product_wealth === false ? [] : data.wealth || []) {
+        options.push({ value: `wealth:${portfolio.id}`, label: portfolio.name || str.productWealth });
+      }
       // Nothing offered at all still shows the broker: a card has to show
       // something.
       return options.length ? options : [{ value: "broker", label: str.productBroker }];
@@ -5306,6 +5354,7 @@
         (option) =>
           option.value === wanted ||
           (wanted === "fixed" && option.value.startsWith("fixed:")) ||
+          (wanted === "wealth" && option.value.startsWith("wealth:")) ||
           (wanted === "overnight" && option.value.startsWith("overnight:"))
       );
       return (start || options[0]).value;
@@ -5332,6 +5381,11 @@
         if (!account) return "";
         const sub = [account.months ? str.termMonths(account.months) : "", str.productFixed].filter(Boolean).join(" · ");
         return this._productHeadHtml(icon("fixed", "mdi:safe"), account.name || str.productFixed, sub, "fixed");
+      }
+      if (product.startsWith("wealth:")) {
+        const portfolio = (data.wealth || []).find((item) => item.id === product.slice(7));
+        if (!portfolio) return "";
+        return this._productHeadHtml(icon("wealth", "mdi:chart-box"), portfolio.name || str.productWealth, "", "wealth");
       }
       if (product === "credit" && data.credit) {
         return this._productHeadHtml(icon("credit", "mdi:wallet-plus"), str.productCredit, "", "credit");
@@ -5362,6 +5416,26 @@
       );
     }
 
+    // A Wealth portfolio - a managed one: what it is worth as the big
+    // figure, and under it what it has made, the two rates of return and
+    // the moment Scalable valued it.
+    _wealthHtml(str, id) {
+      const hass = this._hass;
+      const portfolio = (this._data.wealth || []).find((item) => item.id === id);
+      if (!portfolio) return `<div class="empty">${escapeHtml(str.historyNone)}</div>`;
+      const rate = (value) => (isNumber(value) ? percent(hass, value) : "–");
+      const long = { day: "2-digit", month: "long", year: "numeric" };
+      return (
+        this._productFigureHtml(portfolio.value, str.wealthValue, "wealth") +
+        `<div class="kvs">` +
+        this._kvHtml("mdi:cash-plus", str.wealthReturn, isNumber(portfolio.return) ? money(hass, portfolio.return, true) : "–") +
+        this._kvHtml("mdi:percent-outline", str.wealthSimpleReturn, rate(portfolio.return_rate)) +
+        this._kvHtml("mdi:clock-outline", str.wealthTimeWeighted, rate(portfolio.time_weighted_return)) +
+        this._kvHtml("mdi:calendar-check-outline", str.wealthValued, portfolio.as_of ? dateTime(hass, portfolio.as_of, long) : "–") +
+        `</div>`
+      );
+    }
+
     _productSelectHtml(str) {
       const options = this._productOptions(str);
       if (this._config.show_products === false || options.length < 2) return "";
@@ -5388,7 +5462,7 @@
       // indigo for the broker, terracotta for the savings products.
       const disc =
         config[`${kind}_icon_background_color`] ||
-        (kind === "broker" ? "#5c6bc0" : kind === "credit" ? "#7cb342" : "#d97a5f");
+        (kind === "broker" ? "#5c6bc0" : kind === "credit" ? "#7cb342" : kind === "wealth" ? "#d17f22" : "#d97a5f");
       return (
         `<div class="d-head">` +
         (config[`${kind}_show_icon`] !== false
@@ -7196,6 +7270,31 @@
       fallback: "var(--primary-text-color)",
       product: "fixed",
     },
+    wealth_name: {
+      label: "edElProductName",
+      help: "edElProductNameHelp",
+      colorHelp: "edColorHelp",
+      fontHelp: "edFontHelp",
+      fallback: "var(--primary-text-color)",
+      icon: { key: "wealth_icon", label: "edProductIcon", help: "edProductIconHelp" },
+      extra: {
+        key: "wealth_icon_background_color",
+        label: "edProductIconBg",
+        help: "edProductIconBgHelp",
+        fallback: "#d17f22",
+      },
+      product: "wealth",
+      hidden: (config) => config.wealth_show_head === false,
+      head: true,
+    },
+    wealth_total: {
+      label: "edElTotal",
+      help: "edElProductTotalHelp",
+      colorHelp: "edColorHelp",
+      fontHelp: "edFontHelp",
+      fallback: "var(--primary-text-color)",
+      product: "wealth",
+    },
     credit_name: {
       label: "edElProductName",
       help: "edElProductNameHelp",
@@ -8336,6 +8435,7 @@
             this._toggleRow("product_overnight", str.productOvernight, ""),
             this._toggleRow("product_fixed", str.edProductFixed, ""),
             this._toggleRow("product_credit", str.productCredit, ""),
+            this._toggleRow("product_wealth", str.productWealth, ""),
             this._toggleRow("show_products", str.edProducts, str.edProductsHelp),
             this._fieldRow(str.edDefaultProduct, str.edDefaultProductHelp,
               this._select("default_product", [
@@ -8343,6 +8443,7 @@
                 { value: "overnight", label: str.productOvernight },
                 { value: "fixed", label: str.productFixed },
                 { value: "credit", label: str.productCredit },
+                { value: "wealth", label: str.productWealth },
               ])),
           ])
         );
@@ -8517,6 +8618,7 @@
               overnight: this._productGroup("overnight", str.productOvernight),
               fixed: this._productGroup("fixed", str.productFixed),
               credit: this._productGroup("credit", str.productCredit),
+              wealth: this._productGroup("wealth", str.productWealth),
             }
           : null;
         // A group opens with its head - the name, the line, the disc - and
@@ -8527,6 +8629,7 @@
           overnight: { head: [], rest: [] },
           fixed: { head: [], rest: [] },
           credit: { head: [], rest: [] },
+          wealth: { head: [], rest: [] },
         };
         for (const [prefix, el] of Object.entries(DESIGN_ELEMENTS)) {
           if (el.tab !== wanted) continue;
@@ -8610,6 +8713,7 @@
               this._toggleRow("show_credit_bar", str.edShowCreditBar, str.edShowCreditBarHelp),
             ])
           );
+          body.appendChild(this._productGroup("wealth", str.productWealth, headRows("wealth")));
         }
       }
       return body;
@@ -8930,6 +9034,7 @@
           ["overnight", str.productOvernight, this._config.product_overnight !== false],
           ["fixed", str.productFixed, this._config.product_fixed !== false],
           ["credit", str.productCredit, this._config.product_credit !== false],
+          ["wealth", str.productWealth, this._config.product_wealth !== false],
         ].filter(([, , offered]) => offered);
         const offered = on.length ? on : [["broker", str.productBroker, true]];
         const have = [...start.options].map((option) => option.value).join(",");
@@ -9004,7 +9109,7 @@
       this.shadowRoot.querySelectorAll("[data-with-overnight-tabs]").forEach((row) => {
         row.hidden = this._config.overnight_show_tabs === false;
       });
-      for (const kind of ["broker", "overnight", "fixed", "credit"]) {
+      for (const kind of ["broker", "overnight", "fixed", "credit", "wealth"]) {
         this.shadowRoot.querySelectorAll(`[data-with-head${kind}]`).forEach((row) => {
           row.hidden = this._config[`${kind}_show_head`] === false;
         });

@@ -1,0 +1,110 @@
+{
+  "en": {
+    "actions": {
+      "default": "Default",
+      "more-info": "More info",
+      "navigate": "Navigate",
+      "none": "Nothing",
+      "perform-action": "Perform action",
+      "toggle": "Toggle",
+      "url": "URL"
+    },
+    "settings": "Settings",
+    "devices_services": "Devices & services",
+    "add_integration": "Add integration",
+    "add_card": "Add card",
+    "navigation_path": "Navigation path",
+    "url_path": "URL path",
+    "action": "Action"
+  },
+  "de": {
+    "actions": {
+      "default": "Standard",
+      "more-info": "Detailansicht",
+      "navigate": "Navigieren",
+      "none": "Nichts",
+      "perform-action": "Aktion ausführen",
+      "toggle": "Umschalten",
+      "url": "URL"
+    },
+    "settings": "Einstellungen",
+    "devices_services": "Geräte & Dienste",
+    "add_integration": "Integration hinzufügen",
+    "add_card": "Karte hinzufügen",
+    "navigation_path": "Navigationspfad",
+    "url_path": "URL-Pfad",
+    "action": "Aktion"
+  },
+  "fr": {
+    "actions": {
+      "default": "Par défaut",
+      "more-info": "Plus d'infos",
+      "navigate": "Naviguer",
+      "none": "Ne rien faire",
+      "perform-action": "Effectuer une action",
+      "toggle": "Basculer",
+      "url": "URL"
+    },
+    "settings": "Paramètres",
+    "devices_services": "Appareils et services",
+    "add_integration": "Ajouter une intégration",
+    "add_card": "Ajouter une carte",
+    "navigation_path": "Chemin de navigation",
+    "url_path": "Chemin de l'URL",
+    "action": "Action"
+  },
+  "it": {
+    "actions": {
+      "default": "predefinito",
+      "more-info": "Ulteriori informazioni",
+      "navigate": "Vai a",
+      "none": "Niente",
+      "perform-action": "Esegui azione",
+      "toggle": "Commuta",
+      "url": "URL"
+    },
+    "settings": "Impostazioni",
+    "devices_services": "Dispositivi e servizi",
+    "add_integration": "Aggiungi integrazione",
+    "add_card": "Aggiungi scheda",
+    "navigation_path": "Percorso di navigazione",
+    "url_path": "Percorso URL",
+    "action": "Azione"
+  },
+  "es": {
+    "actions": {
+      "default": "Predeterminado",
+      "more-info": "Más información",
+      "navigate": "Navegar",
+      "none": "Nada",
+      "perform-action": "Realizar una acción",
+      "toggle": "Alternar",
+      "url": "URL"
+    },
+    "settings": "Configuración",
+    "devices_services": "Dispositivos y servicios",
+    "add_integration": "Añadir integración",
+    "add_card": "Añadir tarjeta",
+    "navigation_path": "Ruta de navegación",
+    "url_path": "Ruta de la URL",
+    "action": "Acción"
+  },
+  "nl": {
+    "actions": {
+      "default": "Standaard",
+      "more-info": "Meer informatie",
+      "navigate": "Navigeer",
+      "none": "Niets",
+      "perform-action": "Voer actie uit",
+      "toggle": "Omschakelen",
+      "url": "URL"
+    },
+    "settings": "Instellingen",
+    "devices_services": "Apparaten en diensten",
+    "add_integration": "Integratie toevoegen",
+    "add_card": "Kaart toevoegen",
+    "navigation_path": "Navigatiepad",
+    "url_path": "URL-pad",
+    "action": "Actie"
+  }
+}

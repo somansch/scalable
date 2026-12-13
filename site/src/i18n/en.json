@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "title": "Scalable Capital for Home Assistant",
+    "description": "Try the two dashboard cards of the Scalable Capital integration for Home Assistant: the real cards, fed by a made-up broker account."
+  },
+  "nav": {
+    "label": "Sections",
+    "try": "Try the cards live",
+    "install": "Installation",
+    "theme": "Switch between light and dark",
+    "language": "Language of this page",
+    "docs": "Documentation"
+  },
+  "suggest": {
+    "text": "This page is also available in English.",
+    "go": "Switch",
+    "close": "Close"
+  },
+  "hero": {
+    "eyebrow": "Home Assistant integration",
+    "title_before": "Your Scalable Capital portfolio, ",
+    "title_em": "on your dashboard",
+    "title_after": ".",
+    "lede": "Positions, watchlist, price alerts, savings plans and transactions as sensors, and two cards that read like Scalable's own web app. The integration only reads.",
+    "marketplace": "Open in the Marketplace",
+    "reasons": [
+      [
+        "5 tabs",
+        "A card like the web app",
+        "Overview, savings plans, price alerts, insights and transactions, with the same period switch and a page per security and per order."
+      ],
+      [
+        "1 line",
+        "A ticker for the top of a dashboard",
+        "The positions and the watchlist as a running ticker, a compact row or a carousel. A click opens the security in a pop-up."
+      ],
+      [
+        "€ + %",
+        "Know what a position has made",
+        "Value, purchase value, average price and unrealised return for every position, worked out from the transactions."
+      ],
+      [
+        "4 products",
+        "Savings and credit too",
+        "The overnight account, every fixed-term deposit and the credit line, as sensors and as pages of the card beside the broker."
+      ],
+      [
+        "Sensors",
+        "Use the figures anywhere",
+        "Every value is a plain sensor: history graphs, statistics, templates and automations work as with any other."
+      ],
+      [
+        "Read only",
+        "It looks, nothing more",
+        "The integration only calls tools that Scalable itself declares read-only. It cannot buy, sell or cancel anything."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Playground",
+    "title": "Change it. Move the market. Watch it follow.",
+    "text": "On the left is each card's own visual editor, with every option it has – no YAML and no card-mod. The second tab is the account: how the market moves today, which products the account has, and what the cards do when Scalable asks for a new sign-in.",
+    "tab_editor": "Card editor",
+    "tab_station": "Account",
+    "edit": "Editor of",
+    "editor_hint": "These are the cards' own editors, as Home Assistant shows them. Uploaded images stay in your browser.",
+    "wrong": "What is going on",
+    "market": "Today's market",
+    "products": "The account has",
+    "product_overnight": "Overnight savings",
+    "product_fixed": "Fixed-term deposit",
+    "product_credit": "Credit line",
+    "product_wealth": "Wealth",
+    "products_hint": "A product the account does not have disappears from the card's dropdown.",
+    "ha_language": "Home Assistant's language",
+    "tip": "Click a security: its own page opens, with its chart and your position.",
+    "yaml_head": "What the dashboard stores",
+    "reset": "Reset",
+    "copy": "Copy",
+    "yaml_note": "Only what you changed. Everything else follows the card's defaults, so a later version can improve them.",
+    "note": "The cards on this page are the file the integration ships. The account, the companies, the prices and the news behind them are made up."
+  },
+  "scenarios": {
+    "ok": [
+      "Nothing special",
+      "Scalable answers and the figures are fresh."
+    ],
+    "sign_in": [
+      "Sign-in needed",
+      "Scalable has ended the sign-in. The cards keep the last figures, and the update time and the refresh symbol turn red."
+    ]
+  },
+  "install": {
+    "eyebrow": "Install",
+    "title": "Four steps to the cards.",
+    "steps": [
+      [
+        "Switch Scalable MCP on",
+        "In Scalable's web version, under Profile → Security → Agentic Investing. Set its access level to Read only."
+      ],
+      [
+        "Install the integration",
+        "Through the Marketplace (HACS), or by hand. Then restart Home Assistant."
+      ],
+      [
+        "Add the integration",
+        "{settings} → {devices_services} → {add_integration}: search for Scalable Capital, give the entry a name and sign in to Scalable."
+      ],
+      [
+        "Put the cards on a dashboard",
+        "{add_card} → Scalable Capital or Scalable Capital Ticker. Everything on this page is set in their visual editors."
+      ]
+    ],
+    "docs": "Read the documentation"
+  },
+  "foot": {
+    "unofficial": "Unofficial.",
+    "disclaimer": "Not affiliated with, endorsed by or supported by Scalable Capital. “Scalable” and its logo are trademarks of Scalable Capital GmbH.",
+    "simulated": "The account on this page is made up: the companies, the prices and the news are invented. No data leaves your browser."
+  },
+  "client": {
+    "copied": "Copied"
+  },
+  "docs": {
+    "groups": {
+      "start": "Getting started",
+      "features": "Features",
+      "entities": "Entities",
+      "automations": "Automations",
+      "card": "Dashboard cards",
+      "help": "Help"
+    },
+    "menu": "Documentation",
+    "on_this_page": "On this page",
+    "prev": "Previous",
+    "next": "Next"
+  }
+}

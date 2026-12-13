@@ -38,6 +38,7 @@ from .coordinator import (
     Quote,
     ScalableCoordinator,
     WatchItem,
+    Wealth,
 )
 from .groups import (
     GROUP_BROKER,
@@ -45,7 +46,9 @@ from .groups import (
     GROUP_FIXED,
     GROUP_OTHER,
     GROUP_OVERNIGHT,
+    GROUP_WEALTH,
     async_carry_over_groups,
+    device_word,
     async_group,
     async_place_device,
     type_key,
@@ -156,6 +159,8 @@ PORTFOLIO_SENSORS: tuple[PortfolioSensorDescription, ...] = (
         lambda p: p.cash,
         lambda p: {"buying_power": p.buying_power, "pending_buy_orders": p.pending_buy_orders},
     ),
+    # What Scalable expects to hold back from the balance for the tax office.
+    _money("estimated_taxes", lambda p: p.estimated_taxes),
     _money("securities", lambda p: p.securities),
     _money("crypto", lambda p: p.crypto),
     # The header's figure, per period of the web app's switch.
@@ -304,6 +309,20 @@ async def async_setup_entry(
                 in_group.setdefault(GROUP_FIXED, []).extend(
                     cls(coordinator, parent.id, account) for cls in FIXED_TERM_SENSORS
                 )
+        for portfolio in data.wealth:
+            key = f"wealth_{portfolio.portfolio_id}"
+            if key in savings:
+                continue
+            savings.add(key)
+            async_place_device(
+                hass,
+                entry,
+                f"{portfolio_id}_wealth_{portfolio.portfolio_id}",
+                async_group(hass, entry, GROUP_WEALTH),
+            )
+            in_group.setdefault(GROUP_WEALTH, []).extend(
+                cls(coordinator, parent.id, portfolio) for cls in WEALTH_SENSORS
+            )
         if data.credit_line and "credit" not in savings:
             savings.add("credit")
             async_place_device(
@@ -367,6 +386,7 @@ async def async_setup_entry(
             kept.add(f"{portfolio_id}_alerts")
         kept.update(f"{portfolio_id}_overnight_{a.account_id}" for a in data.overnights)
         kept.update(f"{portfolio_id}_fixed_{a.account_id}" for a in data.fixed_terms)
+        kept.update(f"{portfolio_id}_wealth_{w.portfolio_id}" for w in data.wealth)
         if data.credit_line:
             kept.add(f"{portfolio_id}_credit")
         device_registry = dr.async_get(hass)
@@ -748,7 +768,7 @@ class _WatchSensor(_ScalableSensor):
         self._attr_unique_id = f"{coordinator.unique_prefix}_watch_{item.isin}_{self._key}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, f"{portfolio_id}_watchlist")},
-            name=f"{coordinator.entry_name} Watchlist",
+            name=f"{coordinator.entry_name} {device_word(coordinator.hass, 'watchlist')}",
             manufacturer=MANUFACTURER,
             model="Watchlist",
             via_device_id=parent_device_id,
@@ -1134,7 +1154,7 @@ class _CreditSensor(_ScalableSensor):
         self._attr_unique_id = f"{coordinator.unique_prefix}_credit_{self._key}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, f"{portfolio_id}_credit")},
-            name=f"{coordinator.entry_name} Credit",
+            name=f"{coordinator.entry_name} {device_word(coordinator.hass, 'credit')}",
             manufacturer=MANUFACTURER,
             model="Credit",
             via_device_id=parent_device_id,
@@ -1201,13 +1221,145 @@ FIXED_TERM_SENSORS: tuple[type[_FixedTermSensor], ...] = (
 )
 
 
+# --- Wealth ------------------------------------------------------------------------
+
+# A managed portfolio is a device of its own beside the broker's. Scalable says
+# what it is worth and what it has made, and nothing about what is in it.
+
+
+class _WealthSensor(_ScalableSensor):
+    """Something about one Wealth portfolio - unavailable once it is gone."""
+
+    _key: str
+
+    def __init__(
+        self, coordinator: ScalableCoordinator, parent_device_id: str, wealth: Wealth
+    ) -> None:
+        super().__init__(coordinator)
+        portfolio_id = coordinator.data.portfolio_id
+        self._wealth_id = wealth.portfolio_id
+        self._attr_translation_key = f"wealth_{self._key}"
+        self._attr_unique_id = f"{coordinator.unique_prefix}_wealth_{wealth.portfolio_id}_{self._key}"
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, f"{portfolio_id}_wealth_{wealth.portfolio_id}")},
+            name=f"{coordinator.entry_name} {wealth.name}",
+            manufacturer=MANUFACTURER,
+            model="Wealth",
+            model_id=wealth.portfolio_id,
+            via_device_id=parent_device_id,
+            entry_type=DeviceEntryType.SERVICE,
+        )
+        # "Wealth Portfolio" is what Scalable calls one unless the user names
+        # it: no second "wealth" in front of that.
+        name = slugify(wealth.name)
+        if not name.startswith("wealth"):
+            name = f"wealth_{name}"
+        self.entity_id = (
+            f"sensor.{coordinator.prefix}_{name}_{slugify(wealth.portfolio_id)[:6]}_{self._key}"
+        )
+
+    @property
+    def wealth(self) -> Wealth | None:
+        return next(
+            (item for item in self.coordinator.data.wealth if item.portfolio_id == self._wealth_id),
+            None,
+        )
+
+    @property
+    def available(self) -> bool:
+        return super().available and self.wealth is not None
+
+    def _value(self, wealth: Wealth) -> float | None:
+        raise NotImplementedError
+
+    def _attributes(self, wealth: Wealth) -> dict[str, Any] | None:
+        return None
+
+    @property
+    def native_value(self) -> float | None:
+        return self._value(self.wealth) if self.wealth else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        return self._attributes(self.wealth) if self.wealth else None
+
+
+class WealthValue(_WealthSensor):
+    """What the portfolio is worth."""
+
+    _key = "value"
+
+    def __init__(self, *args: Any) -> None:
+        super().__init__(*args)
+        self._monetary()
+
+    def _value(self, wealth: Wealth) -> float | None:
+        return wealth.value
+
+    def _attributes(self, wealth: Wealth) -> dict[str, Any]:
+        return {
+            "portfolio_name": wealth.name,
+            "type": wealth.kind,
+            "invested": wealth.invested,
+            "valuation_time": wealth.as_of,
+        }
+
+
+class WealthReturn(_WealthSensor):
+    """What it has made, in euros."""
+
+    _key = "return"
+
+    def __init__(self, *args: Any) -> None:
+        super().__init__(*args)
+        self._monetary()
+
+    def _value(self, wealth: Wealth) -> float | None:
+        return wealth.gain
+
+
+class WealthReturnPct(_WealthSensor):
+    """The simple rate of return, in percent."""
+
+    _key = "return_pct"
+
+    def __init__(self, *args: Any) -> None:
+        super().__init__(*args)
+        self._percentage()
+
+    def _value(self, wealth: Wealth) -> float | None:
+        return _percent(wealth.simple_return)
+
+
+class WealthTimeWeightedReturn(_WealthSensor):
+    """The time-weighted return, in percent: the portfolio's own performance,
+    with the effect of deposits and withdrawals taken out."""
+
+    _key = "time_weighted_return"
+
+    def __init__(self, *args: Any) -> None:
+        super().__init__(*args)
+        self._percentage()
+
+    def _value(self, wealth: Wealth) -> float | None:
+        return _percent(wealth.time_weighted_return)
+
+
+WEALTH_SENSORS: tuple[type[_WealthSensor], ...] = (
+    WealthValue,
+    WealthReturn,
+    WealthReturnPct,
+    WealthTimeWeightedReturn,
+)
+
+
 # --- Price alerts ------------------------------------------------------------------
 
 
 def _alerts_device(coordinator: ScalableCoordinator, parent_device_id: str) -> DeviceInfo:
     return DeviceInfo(
         identifiers={(DOMAIN, f"{coordinator.data.portfolio_id}_alerts")},
-        name=f"{coordinator.entry_name} Price alerts",
+        name=f"{coordinator.entry_name} {device_word(coordinator.hass, 'alerts')}",
         manufacturer=MANUFACTURER,
         model="Price alerts",
         via_device_id=parent_device_id,

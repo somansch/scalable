@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "title": "Scalable Capital für Home Assistant",
+    "description": "Probiere die beiden Dashboard-Karten der Scalable-Capital-Integration für Home Assistant aus: die echten Karten, gespeist von einem erfundenen Broker-Konto."
+  },
+  "nav": {
+    "label": "Abschnitte",
+    "try": "Karten live ausprobieren",
+    "install": "Installation",
+    "theme": "Zwischen hell und dunkel wechseln",
+    "language": "Sprache dieser Seite",
+    "docs": "Dokumentation"
+  },
+  "suggest": {
+    "text": "Diese Seite gibt es auch auf Deutsch.",
+    "go": "Wechseln",
+    "close": "Schließen"
+  },
+  "hero": {
+    "eyebrow": "Home-Assistant-Integration",
+    "title_before": "Dein Scalable-Capital-Depot, ",
+    "title_em": "auf deinem Dashboard",
+    "title_after": ".",
+    "lede": "Positionen, Watchlist, Preisalarme, Sparpläne und Transaktionen als Sensoren, dazu zwei Karten, die sich wie Scalables eigene Web-App lesen. Die Integration liest nur.",
+    "marketplace": "Im Marketplace öffnen",
+    "reasons": [
+      [
+        "5 Reiter",
+        "Eine Karte wie die Web-App",
+        "Überblick, Sparpläne, Preisalarme, Insights und Transaktionen, mit demselben Zeitraumschalter und einer Seite je Wertpapier und je Order."
+      ],
+      [
+        "1 Zeile",
+        "Ein Ticker für den Kopf des Dashboards",
+        "Die Positionen und die Watchlist als Laufband, kompakte Zeile oder Karussell. Ein Klick öffnet das Wertpapier in einem Pop-up."
+      ],
+      [
+        "€ + %",
+        "Wissen, was eine Position gebracht hat",
+        "Wert, Kaufwert, Durchschnittspreis und unrealisierte Rendite für jede Position, errechnet aus den Transaktionen."
+      ],
+      [
+        "4 Produkte",
+        "Auch Erspartes und Kredit",
+        "Das Tagesgeld, jedes Festgeld und der Wertpapierkredit, als Sensoren und als Seiten der Karte neben dem Broker."
+      ],
+      [
+        "Sensoren",
+        "Die Zahlen überall nutzen",
+        "Jeder Wert ist ein gewöhnlicher Sensor: Verlaufsdiagramme, Statistiken, Templates und Automationen funktionieren wie bei jedem anderen."
+      ],
+      [
+        "Nur lesen",
+        "Sie schaut, mehr nicht",
+        "Die Integration ruft nur Werkzeuge auf, die Scalable selbst als nur lesend ausweist. Kaufen, verkaufen oder stornieren kann sie nichts."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Spielwiese",
+    "title": "Ändere sie. Bewege den Markt. Sieh ihr beim Folgen zu.",
+    "text": "Links steht der eigene visuelle Editor jeder Karte, mit jeder Option, die sie hat – ohne YAML und ohne card-mod. Der zweite Reiter ist das Konto: wie sich der Markt heute bewegt, welche Produkte das Konto hat und was die Karten tun, wenn Scalable eine neue Anmeldung verlangt.",
+    "tab_editor": "Karteneditor",
+    "tab_station": "Konto",
+    "edit": "Editor von",
+    "editor_hint": "Das sind die eigenen Editoren der Karten, so wie Home Assistant sie zeigt. Hochgeladene Bilder bleiben in deinem Browser.",
+    "wrong": "Was los ist",
+    "market": "Der Markt heute",
+    "products": "Das Konto hat",
+    "product_overnight": "Tagesgeld",
+    "product_fixed": "Festgeld",
+    "product_credit": "Credit",
+    "product_wealth": "Wealth",
+    "products_hint": "Ein Produkt, das das Konto nicht hat, verschwindet aus der Auswahl der Karte.",
+    "ha_language": "Sprache von Home Assistant",
+    "tip": "Klicke ein Wertpapier an: Seine eigene Seite öffnet sich, mit dem Chart und deiner Position.",
+    "yaml_head": "Was das Dashboard speichert",
+    "reset": "Zurücksetzen",
+    "copy": "Kopieren",
+    "yaml_note": "Nur was du geändert hast. Alles andere folgt den Standardwerten der Karte, damit eine spätere Version sie verbessern kann.",
+    "note": "Die Karten auf dieser Seite sind die Datei, die die Integration ausliefert. Das Konto, die Unternehmen, die Kurse und die Nachrichten dahinter sind erfunden."
+  },
+  "scenarios": {
+    "ok": [
+      "Nichts Besonderes",
+      "Scalable antwortet, und die Zahlen sind frisch."
+    ],
+    "sign_in": [
+      "Anmeldung nötig",
+      "Scalable hat die Anmeldung beendet. Die Karten behalten die letzten Zahlen, und die Aktualisierungszeit und das Symbol zum Aktualisieren werden rot."
+    ]
+  },
+  "install": {
+    "eyebrow": "Installieren",
+    "title": "Vier Schritte bis zu den Karten.",
+    "steps": [
+      [
+        "Scalable MCP einschalten",
+        "In der Web-Version von Scalable, unter Profil → Sicherheit → Agentic Investing. Stelle die Zugriffsstufe auf Leserechte."
+      ],
+      [
+        "Die Integration installieren",
+        "Über den Marketplace (HACS) oder von Hand. Danach Home Assistant neu starten."
+      ],
+      [
+        "Die Integration hinzufügen",
+        "{settings} → {devices_services} → {add_integration}: nach Scalable Capital suchen, dem Eintrag einen Namen geben und bei Scalable anmelden."
+      ],
+      [
+        "Die Karten auf ein Dashboard setzen",
+        "{add_card} → Scalable Capital oder Scalable Capital Ticker. Alles auf dieser Seite wird in ihren visuellen Editoren eingestellt."
+      ]
+    ],
+    "docs": "Dokumentation lesen"
+  },
+  "foot": {
+    "unofficial": "Inoffiziell.",
+    "disclaimer": "Nicht mit Scalable Capital verbunden, nicht von Scalable Capital unterstützt oder empfohlen. „Scalable“ und das zugehörige Logo sind Marken der Scalable Capital GmbH.",
+    "simulated": "Das Konto auf dieser Seite ist erfunden: Die Unternehmen, die Kurse und die Nachrichten sind ausgedacht. Keine Daten verlassen deinen Browser."
+  },
+  "client": {
+    "copied": "Kopiert"
+  },
+  "docs": {
+    "groups": {
+      "start": "Erste Schritte",
+      "features": "Funktionen",
+      "entities": "Entitäten",
+      "automations": "Automationen",
+      "card": "Dashboard-Karten",
+      "help": "Hilfe"
+    },
+    "menu": "Dokumentation",
+    "on_this_page": "Auf dieser Seite",
+    "prev": "Zurück",
+    "next": "Weiter"
+  }
+}

@@ -213,6 +213,19 @@ def _snapshot(hass: HomeAssistant, coordinator: ScalableCoordinator) -> dict[str
             if data.credit_line
             else None
         ),
+        # Scalable Wealth: every managed portfolio with what its overview says.
+        "wealth": [
+            {
+                "id": item.portfolio_id,
+                "name": item.name,
+                "value": item.value,
+                "return": item.gain,
+                "return_rate": item.simple_return,
+                "time_weighted_return": item.time_weighted_return,
+                "as_of": _iso(item.as_of),
+            }
+            for item in data.wealth
+        ],
         "sensors": {
             key: registry.async_get_entity_id(
                 "sensor", DOMAIN, f"{coordinator.unique_prefix}_{key}"

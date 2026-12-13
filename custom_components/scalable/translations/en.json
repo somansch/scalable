@@ -124,6 +124,9 @@
       "cash": {
         "name": "Cash balance"
       },
+      "estimated_taxes": {
+        "name": "Estimated taxes"
+      },
       "securities": {
         "name": "Securities"
       },
@@ -249,6 +252,18 @@
       },
       "credit_available": {
         "name": "Credit available"
+      },
+      "wealth_value": {
+        "name": "Value"
+      },
+      "wealth_return": {
+        "name": "Return"
+      },
+      "wealth_return_pct": {
+        "name": "Return %"
+      },
+      "wealth_time_weighted_return": {
+        "name": "Time-weighted return"
       },
       "last_update": {
         "name": "Last update"

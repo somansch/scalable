@@ -74,6 +74,7 @@ def refresh_response(coordinator: ScalableCoordinator) -> dict:
             "crypto": data.crypto,
             "cash": data.cash,
             "buying_power": data.buying_power,
+            "estimated_taxes": data.estimated_taxes,
             "valuation_time": _iso(data.valuation_time),
         },
         "overnight": [
@@ -95,6 +96,15 @@ def refresh_response(coordinator: ScalableCoordinator) -> dict:
             for account in data.fixed_terms
         ],
         "credit": {"line": data.credit_line, "used": data.credit_used},
+        "wealth": [
+            {
+                "id": portfolio.portfolio_id,
+                "name": portfolio.name,
+                "value": portfolio.value,
+                "return": portfolio.gain,
+            }
+            for portfolio in data.wealth
+        ],
     }
 
 
