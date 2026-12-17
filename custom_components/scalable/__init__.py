@@ -23,15 +23,25 @@ from .api import ScalableMcp
 from .bundle import CARD_RESOURCE_PATHS, async_register_card
 from .const import CONF_PORTFOLIO_ID, DOMAIN, SIGNAL_ENTRY_LOADED
 from .coordinator import ScalableCoordinator
+from .history_import import async_import_history
 from .lovelace_resource import async_unregister as async_unregister_resource
 
 PLATFORMS = [Platform.SENSOR, Platform.BUTTON, Platform.NUMBER]
 
-# The one action: Scalable read again now, with an answer for whoever
-# waits on it - see _async_refresh.
+# The actions: Scalable read again now, with an answer for whoever waits on
+# it - see _async_refresh - and the portfolio's past course loaded from an
+# export of Scalable's CLI - see history_import.py.
 SERVICE_REFRESH = "refresh"
+SERVICE_IMPORT_HISTORY = "import_history"
 ATTR_ENTRY = "entry"
+ATTR_CHART = "chart"
 REFRESH_SCHEMA = vol.Schema({vol.Optional(ATTR_ENTRY): cv.string})
+IMPORT_HISTORY_SCHEMA = vol.Schema(
+    {
+        vol.Optional(ATTR_ENTRY): cv.string,
+        vol.Required(ATTR_CHART): vol.Any(dict, list, cv.string),
+    }
+)
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
@@ -52,6 +62,13 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         SERVICE_REFRESH,
         _async_refresh,
         schema=REFRESH_SCHEMA,
+        supports_response=SupportsResponse.OPTIONAL,
+    )
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_IMPORT_HISTORY,
+        _async_import_history,
+        schema=IMPORT_HISTORY_SCHEMA,
         supports_response=SupportsResponse.OPTIONAL,
     )
     return True
@@ -108,10 +125,8 @@ def refresh_response(coordinator: ScalableCoordinator) -> dict:
     }
 
 
-async def _async_refresh(call: ServiceCall) -> ServiceResponse:
-    """Read Scalable again now and wait for it - what the card's refresh
-    symbol and the button do, for an automation that then acts on the
-    figures. The entry is named only when there is more than one."""
+def _coordinator_of(call: ServiceCall) -> ScalableCoordinator:
+    """The entry an action is for. It is named only when there is more than one."""
     hass = call.hass
     loaded = {
         entry.entry_id: entry
@@ -131,13 +146,28 @@ async def _async_refresh(call: ServiceCall) -> ServiceResponse:
         raise ServiceValidationError(translation_domain=DOMAIN, translation_key="entry_required")
     else:
         entry = next(iter(loaded.values()))
-    coordinator: ScalableCoordinator = entry.runtime_data
+    return entry.runtime_data
+
+
+async def _async_refresh(call: ServiceCall) -> ServiceResponse:
+    """Read Scalable again now and wait for it - what the card's refresh
+    symbol and the button do, for an automation that then acts on the
+    figures."""
+    coordinator = _coordinator_of(call)
     await coordinator.async_refresh()
     if not coordinator.last_update_success:
         raise HomeAssistantError(f"Scalable could not be read: {coordinator.last_exception}")
     if call.return_response:
         return refresh_response(coordinator)
     return None
+
+
+async def _async_import_history(call: ServiceCall) -> ServiceResponse:
+    """Load the portfolio's past course from an export of Scalable's CLI."""
+    response = await async_import_history(
+        call.hass, _coordinator_of(call), call.data[ATTR_CHART]
+    )
+    return response if call.return_response else None
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ScalableConfigEntry) -> bool:

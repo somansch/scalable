@@ -19,7 +19,7 @@ export const SITE = {
 // src/content/docs/<language>/; "overview" is the documentation's first page.
 export const SIDEBAR = [
   { group: "start", pages: ["overview", "scalable-mcp", "installation", "setup"] },
-  { group: "features", pages: ["options", "reading-only", "logos"] },
+  { group: "features", pages: ["options", "history-import", "reading-only", "logos"] },
   { group: "entities", pages: ["entities"] },
   { group: "automations", pages: ["automations"] },
   { group: "card", pages: ["card", "card-pages", "card-editor", "ticker-card", "ticker-card-editor"] },

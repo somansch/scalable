@@ -290,6 +290,20 @@
           "description": "L'entrée Scalable à lire. Nécessaire seulement quand plusieurs sont configurées."
         }
       }
+    },
+    "import_history": {
+      "name": "Importer l'historique",
+      "description": "Charge la valeur du portefeuille d'avant la configuration de l'intégration, à partir d'exports de la ligne de commande de Scalable : la sortie de « sc broker chart --json » pour les périodes max, 1m et 7d. Seule la période précédant la première valeur propre de Home Assistant est remplie.",
+      "fields": {
+        "entry": {
+          "name": "Entrée",
+          "description": "L'entrée Scalable à laquelle appartient l'export. Nécessaire uniquement s'il y en a plusieurs."
+        },
+        "chart": {
+          "name": "Export",
+          "description": "La sortie JSON de la commande, collée ici : un export, ou plusieurs à la suite."
+        }
+      }
     }
   },
   "exceptions": {
@@ -301,6 +315,21 @@
     },
     "entry_not_loaded": {
       "message": "Cette entrée Scalable n'est pas configurée ou pas chargée."
+    },
+    "import_not_chart": {
+      "message": "Ce n'est pas la sortie JSON de « sc broker chart --json »."
+    },
+    "import_not_portfolio": {
+      "message": "Cet export est le graphique de cours d'un titre. Exécutez la commande sans « --isin » pour le portefeuille."
+    },
+    "import_no_points": {
+      "message": "L'export ne contient aucune valeur du portefeuille."
+    },
+    "import_other_portfolio": {
+      "message": "L'export provient d'un autre portefeuille que celui de cette entrée."
+    },
+    "import_no_recorder": {
+      "message": "Le recorder ne fonctionne pas, il n'y a donc pas de statistiques dans lesquelles écrire."
     }
   }
 }

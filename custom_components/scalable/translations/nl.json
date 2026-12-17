@@ -290,6 +290,20 @@
           "description": "Het Scalable-item dat gelezen wordt. Alleen nodig als er meer dan één is ingesteld."
         }
       }
+    },
+    "import_history": {
+      "name": "Geschiedenis importeren",
+      "description": "Laadt de waarde van de portefeuille van vóór het instellen van de integratie, uit exports van de opdrachtregel van Scalable: de uitvoer van \"sc broker chart --json\" voor de perioden max, 1m en 7d. Alleen de tijd vóór de eerste eigen waarde van Home Assistant wordt gevuld.",
+      "fields": {
+        "entry": {
+          "name": "Item",
+          "description": "Het Scalable-item waarbij de export hoort. Alleen nodig als er meer dan één is ingesteld."
+        },
+        "chart": {
+          "name": "Export",
+          "description": "De JSON-uitvoer van de opdracht, hier geplakt: één export, of meerdere na elkaar."
+        }
+      }
     }
   },
   "exceptions": {
@@ -301,6 +315,21 @@
     },
     "entry_not_loaded": {
       "message": "Dit Scalable-item is niet ingesteld of niet geladen."
+    },
+    "import_not_chart": {
+      "message": "Dit is niet de JSON-uitvoer van \"sc broker chart --json\"."
+    },
+    "import_not_portfolio": {
+      "message": "Deze export is de koersgrafiek van een effect. Voer de opdracht voor de portefeuille uit zonder \"--isin\"."
+    },
+    "import_no_points": {
+      "message": "De export bevat geen waarde van de portefeuille."
+    },
+    "import_other_portfolio": {
+      "message": "De export is van een andere portefeuille dan die van dit item."
+    },
+    "import_no_recorder": {
+      "message": "De recorder draait niet, dus er zijn geen statistieken om in te schrijven."
     }
   }
 }

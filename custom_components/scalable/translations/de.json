@@ -290,6 +290,20 @@
           "description": "Der Scalable-Eintrag, der gelesen wird. Nur nötig, wenn mehrere eingerichtet sind."
         }
       }
+    },
+    "import_history": {
+      "name": "Verlauf importieren",
+      "description": "Lädt den Depotwert aus der Zeit vor der Einrichtung der Integration, aus Exporten von Scalables Kommandozeile: der Ausgabe von „sc broker chart --json“ für die Zeiträume max, 1m und 7d. Gefüllt wird nur die Zeit vor dem ersten eigenen Wert von Home Assistant.",
+      "fields": {
+        "entry": {
+          "name": "Eintrag",
+          "description": "Der Scalable-Eintrag, zu dem der Export gehört. Nur nötig, wenn mehr als einer eingerichtet ist."
+        },
+        "chart": {
+          "name": "Export",
+          "description": "Die JSON-Ausgabe des Befehls, hier eingefügt: ein Export oder mehrere hintereinander."
+        }
+      }
     }
   },
   "exceptions": {
@@ -301,6 +315,21 @@
     },
     "entry_not_loaded": {
       "message": "Dieser Scalable-Eintrag ist nicht eingerichtet oder nicht geladen."
+    },
+    "import_not_chart": {
+      "message": "Das ist nicht die JSON-Ausgabe von „sc broker chart --json“."
+    },
+    "import_not_portfolio": {
+      "message": "Dieser Export ist der Kursverlauf eines Wertpapiers. Führe den Befehl für das Depot ohne „--isin“ aus."
+    },
+    "import_no_points": {
+      "message": "Der Export enthält keinen Wert des Depots."
+    },
+    "import_other_portfolio": {
+      "message": "Der Export stammt aus einem anderen Depot als dem dieses Eintrags."
+    },
+    "import_no_recorder": {
+      "message": "Der Recorder läuft nicht, deshalb gibt es keine Statistik, in die geschrieben werden könnte."
     }
   }
 }

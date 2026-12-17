@@ -225,7 +225,6 @@
       insReturn: "Total return",
       insValue: "Portfolio value",
       historyNone: "Nothing recorded for this period yet",
-      historyNote: "Recorded by Home Assistant since the integration was set up.",
 
       edPanelSettings: "Settings",
       edPanelSettingsDesc: "General, content and list",
@@ -476,8 +475,6 @@
       edChartReferenceHelp: "The dashed line at the price the period started from.",
       edChartAxis: "Axis labels",
       edChartAxisHelp: "Prices on the right - with the current one marked at the end of the curve - and dates along the bottom.",
-      edHistoryNote: "Note under the portfolio's curve",
-      edHistoryNoteHelp: "The line under the Insights chart saying where its curve comes from.",
       edSparkWidth: "Curve width in the list",
       edSparkWidthHelp: "Width of the small curve in a list entry, in pixels.",
       edElRowName: "Name",
@@ -768,7 +765,6 @@
       insReturn: "Gesamtrendite",
       insValue: "Portfoliowert",
       historyNone: "Für diesen Zeitraum ist noch nichts aufgezeichnet",
-      historyNote: "Von Home Assistant aufgezeichnet, seit die Integration eingerichtet ist.",
 
       edPanelSettings: "Einstellungen",
       edPanelSettingsDesc: "Allgemein, Inhalt und Liste",
@@ -1019,8 +1015,6 @@
       edChartReferenceHelp: "Die gestrichelte Linie auf dem Kurs, von dem der Zeitraum ausgeht.",
       edChartAxis: "Achsenbeschriftung",
       edChartAxisHelp: "Kurse rechts - mit dem aktuellen am Ende der Kurve hervorgehoben - und Datumsangaben unten.",
-      edHistoryNote: "Hinweis unter der Portfolio-Kurve",
-      edHistoryNoteHelp: "Die Zeile unter dem Insights-Diagramm, die sagt, woher die Kurve stammt.",
       edSparkWidth: "Kurvenbreite in der Liste",
       edSparkWidthHelp: "Breite der kleinen Kurve in einem Listeneintrag, in Pixeln.",
       edElRowName: "Name",
@@ -1311,7 +1305,6 @@
       insReturn: "Rendement total",
       insValue: "Valeur du portefeuille",
       historyNone: "Rien n'est encore enregistré pour cette période",
-      historyNote: "Enregistré par Home Assistant depuis la configuration de l'intégration.",
 
       edPanelSettings: "Paramètres",
       edPanelSettingsDesc: "Général, contenu et liste",
@@ -1562,8 +1555,6 @@
       edChartReferenceHelp: "La ligne en tirets au cours de départ de la période.",
       edChartAxis: "Étiquettes des axes",
       edChartAxisHelp: "Les cours à droite - le cours actuel mis en évidence au bout de la courbe - et les dates en bas.",
-      edHistoryNote: "Note sous la courbe du portefeuille",
-      edHistoryNoteHelp: "La ligne sous le graphique Insights indiquant d'où vient la courbe.",
       edSparkWidth: "Largeur de la courbe dans la liste",
       edSparkWidthHelp: "Largeur de la petite courbe d'une entrée de la liste, en pixels.",
       edElRowName: "Nom",
@@ -1854,7 +1845,6 @@
       insReturn: "Rendimento totale",
       insValue: "Valore del portafoglio",
       historyNone: "Non c'è ancora nulla di registrato per questo periodo",
-      historyNote: "Registrato da Home Assistant da quando l'integrazione è stata configurata.",
 
       edPanelSettings: "Impostazioni",
       edPanelSettingsDesc: "Generale, contenuto ed elenco",
@@ -2105,8 +2095,6 @@
       edChartReferenceHelp: "La linea tratteggiata sul prezzo da cui parte il periodo.",
       edChartAxis: "Etichette degli assi",
       edChartAxisHelp: "I prezzi a destra - con quello attuale evidenziato alla fine della curva - e le date in basso.",
-      edHistoryNote: "Nota sotto la curva del portafoglio",
-      edHistoryNoteHelp: "La riga sotto il grafico Insights che dice da dove viene la curva.",
       edSparkWidth: "Larghezza della curva nell'elenco",
       edSparkWidthHelp: "Larghezza della piccola curva in una voce dell'elenco, in pixel.",
       edElRowName: "Nome",
@@ -2397,7 +2385,6 @@
       insReturn: "Rentabilidad total",
       insValue: "Valor de la cartera",
       historyNone: "Aún no hay nada registrado para este periodo",
-      historyNote: "Registrado por Home Assistant desde que se configuró la integración.",
 
       edPanelSettings: "Ajustes",
       edPanelSettingsDesc: "General, contenido y lista",
@@ -2648,8 +2635,6 @@
       edChartReferenceHelp: "La línea discontinua en el precio del que partió el periodo.",
       edChartAxis: "Etiquetas de los ejes",
       edChartAxisHelp: "Los precios a la derecha - con el actual resaltado al final de la curva - y las fechas abajo.",
-      edHistoryNote: "Nota bajo la curva de la cartera",
-      edHistoryNoteHelp: "La línea bajo el gráfico de Insights que dice de dónde viene la curva.",
       edSparkWidth: "Ancho de la curva en la lista",
       edSparkWidthHelp: "Ancho de la pequeña curva en una entrada de la lista, en píxeles.",
       edElRowName: "Nombre",
@@ -2940,7 +2925,6 @@
       insReturn: "Totaalrendement",
       insValue: "Portefeuillewaarde",
       historyNone: "Voor deze periode is nog niets vastgelegd",
-      historyNote: "Vastgelegd door Home Assistant sinds de integratie is ingesteld.",
 
       edPanelSettings: "Instellingen",
       edPanelSettingsDesc: "Algemeen, inhoud en lijst",
@@ -3191,8 +3175,6 @@
       edChartReferenceHelp: "De streepjeslijn op de koers waarmee de periode begon.",
       edChartAxis: "Aslabels",
       edChartAxisHelp: "Koersen rechts - met de huidige gemarkeerd aan het einde van de curve - en datums onderaan.",
-      edHistoryNote: "Notitie onder de portefeuillecurve",
-      edHistoryNoteHelp: "De regel onder de Insights-grafiek die zegt waar de curve vandaan komt.",
       edSparkWidth: "Curvebreedte in de lijst",
       edSparkWidthHelp: "Breedte van de kleine curve in een lijstitem, in pixels.",
       edElRowName: "Naam",
@@ -3476,7 +3458,6 @@
     chart_reference: true,
     chart_axis: true,
     // The line under the Insights chart that says where its curve comes from.
-    show_history_note: true,
     sparkline_width: 90,
   };
 
@@ -3654,6 +3635,20 @@
     for (let i = 1; i < Math.min(points.length, 24); i++) gaps.push(points[i].t - points[i - 1].t);
     gaps.sort((a, b) => a - b);
     return gaps.length ? gaps[Math.floor(gaps.length / 2)] : 3600000;
+  }
+  // A record of mixed spacing - an imported month in steps of two hours,
+  // its last week in hours - would give the finer stretch more room on the
+  // chart, which sets its points side by side: a week twice as wide as the
+  // one before it. Such a record is thinned to the spacing it starts with.
+  // One of a single spacing passes unchanged.
+  function evenPoints(points) {
+    if (!points || points.length < 3) return points;
+    const least = pointStep(points) * 0.75;
+    const out = [points[0]];
+    for (let i = 1; i < points.length; i++) {
+      if (points[i].t - out[out.length - 1].t >= least) out.push(points[i]);
+    }
+    return out;
   }
   function inTradingTime(stamp, daily) {
     if (daily) return isWeekday(new Date(stamp));
@@ -4676,7 +4671,9 @@
       const first = def.start(now).getTime();
       const traded = tradingPoints(kept.points.slice());
       const before = traded.filter((point) => point.t < first);
-      let points = traded.filter((point) => point.t >= first);
+      // Evened out within the period only: the days before it may be coarser
+      // than the period itself, and must not thin it.
+      let points = evenPoints(traded.filter((point) => point.t >= first));
       // Since purchase and MAX begin where the record does, unpadded.
       points = before.length ? [before[before.length - 1]].concat(points) : def.pad === false ? points : padBack(points, first);
       if (isNumber(current)) points.push({ t: now.getTime(), v: current });
@@ -6904,10 +6901,7 @@
           points === undefined ? str.loading : str.historyNone,
           curve.cut,
           this._axisMarks(str, points, curve.cut, range)
-        ) +
-        (this._config.show_history_note
-          ? `<div class="note">${escapeHtml(str.historyNote)}</div>`
-          : "")
+        )
       );
     }
 
@@ -8659,9 +8653,6 @@
         );
         body.appendChild(this._toggleRow("chart_axis", str.edChartAxis, str.edChartAxisHelp));
         body.appendChild(
-          this._toggleRow("show_history_note", str.edHistoryNote, str.edHistoryNoteHelp)
-        );
-        body.appendChild(
           this._unitRow("sparkline_width", str.edSparkWidth, str.edSparkWidthHelp, 40, 240, "px")
         );
       }
@@ -10154,7 +10145,6 @@
     .ins-figure { margin-top: 14px; font-size: 1.2em; color: var(--primary-text-color); }
     .ins-figure > span { white-space: nowrap; }
     .ins-figure .pct { margin-left: 6px; }
-    .note { margin-top: 10px; font-size: 0.8em; color: var(--secondary-text-color); }
 
     /* Last, so that a rise or a fall keeps its colour wherever it stands. */
     .gain { color: var(--sc-gain); }

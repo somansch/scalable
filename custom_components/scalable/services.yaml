@@ -5,3 +5,15 @@ refresh:
       selector:
         config_entry:
           integration: scalable
+import_history:
+  fields:
+    entry:
+      required: false
+      selector:
+        config_entry:
+          integration: scalable
+    chart:
+      required: true
+      selector:
+        text:
+          multiline: true

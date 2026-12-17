@@ -34,6 +34,7 @@ Typical reasons to use it:
 - **See the savings and the credit too.** The overnight account, every fixed-term deposit and the credit line, as sensors and as pages of the card, one dropdown away from the broker. A Scalable Wealth portfolio too.
 - **Follow the watchlist and the price alerts** without opening the app: a price and today's change per entry, and how far each alert still is from the current price.
 - **Use the figures anywhere.** Every value is a plain sensor, so history graphs, statistics, templates and automations work as with any other sensor.
+- **Start the curve before the setup.** Home Assistant knows the portfolio from the day you set the integration up. The [history import](https://somansch.github.io/scalable/docs/history-import/) loads its value from before that, from an export of Scalable's own command line - optional, and done once.
 - **Keep it apart by product and kind.** The broker, the overnight account, the fixed-term deposits and the credit line each get a group on the integration page; every kind of security - stocks, ETFs, … - gets one beside the broker's, and a value of its own.
 - **Look, nothing more.** It only reads - see [Reading only](https://somansch.github.io/scalable/docs/reading-only/) for what that rests on.
 
@@ -55,6 +56,7 @@ The documentation lives on the [website](https://somansch.github.io/scalable/doc
 - [Switch Scalable MCP on](https://somansch.github.io/scalable/docs/scalable-mcp/), [Setup](https://somansch.github.io/scalable/docs/setup/) and [Options](https://somansch.github.io/scalable/docs/options/) - the access level, signing in, the update interval
 - [Entities](https://somansch.github.io/scalable/docs/entities/) - every sensor and every attribute, for your own templates
 - [Automations](https://somansch.github.io/scalable/docs/automations/) - with the `scalable.refresh` action and its answer
+- [Import history](https://somansch.github.io/scalable/docs/history-import/) - the portfolio's course from before the setup, with the `scalable.import_history` action
 - [The Scalable card](https://somansch.github.io/scalable/docs/card/), [its pages](https://somansch.github.io/scalable/docs/card-pages/) and its [visual editor](https://somansch.github.io/scalable/docs/card-editor/)
 - [The Scalable Ticker card](https://somansch.github.io/scalable/docs/ticker-card/) and its [visual editor](https://somansch.github.io/scalable/docs/ticker-card-editor/)
 - [Reading only](https://somansch.github.io/scalable/docs/reading-only/) - what "it only reads" rests on

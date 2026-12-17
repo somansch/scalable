@@ -290,6 +290,20 @@
           "description": "The Scalable entry to read. Needed only when more than one is set up."
         }
       }
+    },
+    "import_history": {
+      "name": "Import history",
+      "description": "Loads the portfolio's value from before the integration was set up, from exports of Scalable's command line: the output of \"sc broker chart --json\" for the timeframes max, 1m and 7d. Only the time before Home Assistant's own first figure is filled.",
+      "fields": {
+        "entry": {
+          "name": "Entry",
+          "description": "The Scalable entry the export belongs to. Needed only when more than one is set up."
+        },
+        "chart": {
+          "name": "Export",
+          "description": "The JSON output of the command, pasted here: one export, or several one after the other."
+        }
+      }
     }
   },
   "exceptions": {
@@ -301,6 +315,21 @@
     },
     "entry_not_loaded": {
       "message": "This Scalable entry is not set up or not loaded."
+    },
+    "import_not_chart": {
+      "message": "This is not the JSON output of \"sc broker chart --json\"."
+    },
+    "import_not_portfolio": {
+      "message": "This export is the price chart of a security. Run the command without \"--isin\" for the portfolio."
+    },
+    "import_no_points": {
+      "message": "The export holds no value of the portfolio."
+    },
+    "import_other_portfolio": {
+      "message": "The export is from another portfolio than this entry's."
+    },
+    "import_no_recorder": {
+      "message": "The recorder is not running, so there are no statistics to write to."
     }
   }
 }

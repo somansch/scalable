@@ -2,6 +2,17 @@
 
 All notable changes to this integration are documented here.
 
+## v3.2.0
+
+### Added
+- **The portfolio's course from before the integration was set up.** Home Assistant knows the portfolio from the day of the setup, so the card's curve started there. The new action `scalable.import_history` fills in the time before, from exports of Scalable's own command line, the Scalable CLI: one command on your computer writes them into a file, and you paste its content into the action. It writes the portfolio's value into the statistics of the sensor **Total value** - one value per day for the long run, finer steps for the last month and the last week - and the return since the first purchase into those of **Change since purchase**. Only the time before Home Assistant's own first figure is filled; nothing recorded is changed. The steps are in the [documentation](https://somansch.github.io/scalable/docs/history-import/).
+
+### Changed
+- **A curve whose record is finer in one part than in another keeps an even time axis.** The chart sets its values side by side, so a month imported in steps of two hours with its last week in hours showed that week twice as wide. Such a curve is thinned to the spacing its period starts with. A curve Home Assistant recorded itself is not affected.
+
+### Removed
+- **The note under the portfolio's curve**, "Recorded by Home Assistant since the integration was set up", and its switch under **Layout → Chart**. With an imported history it no longer says where the curve comes from.
+
 ## v3.1.0
 
 ### Added

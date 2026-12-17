@@ -468,8 +468,14 @@ export function buildAccount(account) {
         continue;
       }
       const every = period === "hour" ? 6 : 1; // of ten-minute steps
-      dayPath(worth[i - 1], worth[i], day, i === COUNT - 1, `total${i}`, 0.006).forEach(([t, value], k, all) => {
-        if (k % every === every - 1 || k === all.length - 1) rows.push({ start: t, state: round(value) });
+      // A row is named by the start of its hour, or of its step, and holds
+      // the value at its end, the way the recorder's rows do: the day's
+      // first one starts at the opening.
+      const open = dayOpen(day);
+      dayPath(worth[i - 1], worth[i], day, i === COUNT - 1, `total${i}`, 0.006).forEach(([, value], k, all) => {
+        if (k % every === every - 1 || k === all.length - 1) {
+          rows.push({ start: open + (k - (k % every)) * STEP, state: round(value) });
+        }
       });
     }
     return rows;
