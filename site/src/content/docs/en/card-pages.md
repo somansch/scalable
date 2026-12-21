@@ -46,7 +46,7 @@ While the security cannot be traded - outside weekdays 06:00 to 23:00 German tim
 
 ## Transactions
 
-Open orders first, the rest under their day, with a search and three filters as in the web app. **Date** offers the last 7, 30 and 365 days or a span of your own and names what was chosen; **Type** and **Status** are check lists that show how many are ticked. Deposits and withdrawals carry their own symbol, the amount in green or red; a sale's proceeds are green as well.
+Open orders first, the rest under their day, with a search and three filters as in the web app. **Date** offers the last 7, 30 and 365 days or a span of your own and names what was chosen; **Type** and **Status** are check lists that show how many are ticked. Deposits and withdrawals carry their own symbol, the amount in green or red - a transfer inside Scalable counts as a withdrawal and stays in plain text. A distribution shows coins and a green amount, fees a receipt, and securities booked in or out a briefcase; a sale's proceeds are green as well.
 
 A click opens the transaction's own page: ordered and executed quantity, limit and stop price with their distance to the current price, validity, trading venue, execution price, amount, the history of the order and the reference Scalable gives it.
 

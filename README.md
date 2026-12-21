@@ -14,7 +14,7 @@
 
 > **Unofficial.** Not affiliated with, endorsed by or supported by Scalable Capital. "Scalable" and its logo are trademarks of Scalable Capital GmbH.
 
-<img src="https://raw.githubusercontent.com/somansch/scalable/main/docs/scalable-card-overview.png" alt="The Scalable card's overview: the broker's head with its plan, the total value with today's change and a curve beside it, the cash balance with what can be invested, and the positions under Stocks and ETFs, each with its logo, a small curve, its change and its price - Siemens Energy with an open order and the Market Insights sparkle; beside it the watchlist, and a third card on the overnight savings account. Amounts and the names of the other positions are blurred" width="60%">
+<img src="https://raw.githubusercontent.com/somansch/scalable/main/docs/scalable-card-overview.png" alt="The Scalable card's overview: the broker's head with its plan, the total value with today's change and a curve beside it, the cash balance with what can be invested, and the positions under Stocks and ETFs, each with its logo, a small curve, its change and its price - two of them with an open order, one with the Market Insights sparkle; beside it the watchlist, and a third card on the overnight savings account. Amounts and the names of the other positions are blurred" width="60%">
 
 <img src="https://raw.githubusercontent.com/somansch/scalable/main/docs/scalable-ticker-card-overview.gif" alt="The Scalable Ticker card in motion: the running ticker across the top, below it the compact row and the carousel, and beside them the same three formats in other sizes and with the short name in place of the name" width="100%">
 

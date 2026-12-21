@@ -64,6 +64,9 @@
       updatedNow: "updated just now",
       updatedMin: (n) => `updated ${n} min ago`,
       updatedHours: (n) => `updated ${n} h ago`,
+      agoNow: "just now",
+      agoMin: (n) => `${n} min ago`,
+      agoHours: (n) => `${n} h ago`,
       back: "Back",
       refresh: "Refresh now",
       signInNeeded: "Scalable asks for a new sign-in: Settings → Repairs.",
@@ -164,9 +167,12 @@
       withdrawal: "Withdrawal",
       distribution: "Distribution",
       interest: "Interest",
-      fee: "Fee",
+      fee: "Fees",
       tax: "Tax",
       transfer: "Securities transfer",
+      subscription: "Subscription",
+      bookedIn: "Booked in",
+      bookedOut: "Booked out",
       stPending: "Pending",
       stCancelled: "Cancelled",
       stRejected: "Rejected",
@@ -446,8 +452,15 @@
       edLossColorHelp: "Colour for a fall. Empty keeps Scalable's red.",
       edElTitle: "Card title",
       edElTitleHelp: "How the card's own title is drawn.",
-      edElUpdated: "Last updated",
-      edElUpdatedHelp: "The note beside the title.",
+      edElUpdated: "Refresh button",
+      edElUpdatedHelp: "The button at the top right, with the time since the last fetch.",
+      edRefreshIcon: "Symbol",
+      edRefreshIconHelp: "The button's symbol. Emptied, the default comes back.",
+      edRefreshSizeHelp: "Size of the symbol, e.g. 20px.",
+      edRefreshBg: "Background",
+      edRefreshBgHelp: "Draws the button on a pill.",
+      edRefreshBgColor: "Background colour",
+      edRefreshBgColorHelp: "Colour of the pill. Empty keeps the theme's.",
       edElTabs: "Tabs",
       edElTabsHelp: "The tab line. The second colour is the open tab's.",
       edTabsActive: "Open tab",
@@ -604,6 +617,9 @@
       updatedNow: "gerade aktualisiert",
       updatedMin: (n) => `vor ${n} Min. aktualisiert`,
       updatedHours: (n) => `vor ${n} Std. aktualisiert`,
+      agoNow: "gerade eben",
+      agoMin: (n) => `vor ${n} Min.`,
+      agoHours: (n) => `vor ${n} Std.`,
       back: "Zurück",
       refresh: "Jetzt aktualisieren",
       signInNeeded: "Scalable verlangt eine neue Anmeldung: Einstellungen → Reparaturen.",
@@ -704,9 +720,12 @@
       withdrawal: "Auszahlung",
       distribution: "Ausschüttung",
       interest: "Zinsen",
-      fee: "Gebühr",
+      fee: "Gebühren",
       tax: "Steuer",
       transfer: "Depotübertrag",
+      subscription: "Zeichnung",
+      bookedIn: "Einbuchung",
+      bookedOut: "Ausbuchung",
       stPending: "Ausstehend",
       stCancelled: "Storniert",
       stRejected: "Abgelehnt",
@@ -986,8 +1005,15 @@
       edLossColorHelp: "Farbe für einen Rückgang. Leer behält Scalables Rot.",
       edElTitle: "Kartentitel",
       edElTitleHelp: "Wie der Titel der Karte gezeichnet wird.",
-      edElUpdated: "Letzte Aktualisierung",
-      edElUpdatedHelp: "Der Hinweis neben dem Titel.",
+      edElUpdated: "Aktualisieren-Schaltfläche",
+      edElUpdatedHelp: "Die Schaltfläche oben rechts, mit der Zeit seit dem letzten Abruf.",
+      edRefreshIcon: "Symbol",
+      edRefreshIconHelp: "Das Symbol des Schalters. Geleert kommt der Standard zurück.",
+      edRefreshSizeHelp: "Größe des Symbols, z. B. 20px.",
+      edRefreshBg: "Hintergrund",
+      edRefreshBgHelp: "Zeichnet die Schaltfläche auf einer Pille.",
+      edRefreshBgColor: "Hintergrundfarbe",
+      edRefreshBgColorHelp: "Farbe der Pille. Leer behält die des Themes.",
       edElTabs: "Reiter",
       edElTabsHelp: "Die Reiterzeile. Die zweite Farbe ist die des geöffneten Reiters.",
       edTabsActive: "Geöffneter Reiter",
@@ -1144,6 +1170,9 @@
       updatedNow: "mis à jour à l'instant",
       updatedMin: (n) => `mis à jour il y a ${n} min`,
       updatedHours: (n) => `mis à jour il y a ${n} h`,
+      agoNow: "à l'instant",
+      agoMin: (n) => `il y a ${n} min`,
+      agoHours: (n) => `il y a ${n} h`,
       back: "Retour",
       refresh: "Actualiser maintenant",
       signInNeeded: "Scalable demande une nouvelle connexion : Paramètres → Réparations.",
@@ -1242,6 +1271,9 @@
       sell: "Vente",
       deposit: "Dépôt",
       withdrawal: "Retrait",
+      subscription: "Souscription",
+      bookedIn: "Entrée de titres",
+      bookedOut: "Sortie de titres",
       distribution: "Distribution",
       interest: "Intérêts",
       fee: "Frais",
@@ -1526,8 +1558,15 @@
       edLossColorHelp: "Couleur d'une baisse. Vide : le rouge de Scalable.",
       edElTitle: "Titre de la carte",
       edElTitleHelp: "L'apparence du titre de la carte.",
-      edElUpdated: "Dernière mise à jour",
-      edElUpdatedHelp: "La mention à côté du titre.",
+      edElUpdated: "Bouton d'actualisation",
+      edElUpdatedHelp: "Le bouton en haut à droite, avec le temps écoulé depuis la dernière actualisation.",
+      edRefreshIcon: "Symbole",
+      edRefreshIconHelp: "Le symbole du bouton. Vidé, celui par défaut revient.",
+      edRefreshSizeHelp: "Taille du symbole, p. ex. 20px.",
+      edRefreshBg: "Fond",
+      edRefreshBgHelp: "Affiche le bouton sur une pastille.",
+      edRefreshBgColor: "Couleur de fond",
+      edRefreshBgColorHelp: "Couleur de la pastille. Vide, celle du thème est conservée.",
       edElTabs: "Onglets",
       edElTabsHelp: "La ligne d'onglets. La seconde couleur est celle de l'onglet ouvert.",
       edTabsActive: "Onglet ouvert",
@@ -1684,6 +1723,9 @@
       updatedNow: "aggiornato ora",
       updatedMin: (n) => `aggiornato ${n} min fa`,
       updatedHours: (n) => `aggiornato ${n} h fa`,
+      agoNow: "ora",
+      agoMin: (n) => `${n} min fa`,
+      agoHours: (n) => `${n} h fa`,
       back: "Indietro",
       refresh: "Aggiorna ora",
       signInNeeded: "Scalable chiede un nuovo accesso: Impostazioni → Riparazioni.",
@@ -1782,9 +1824,12 @@
       sell: "Vendita",
       deposit: "Versamento",
       withdrawal: "Prelievo",
+      subscription: "Sottoscrizione",
+      bookedIn: "Carico titoli",
+      bookedOut: "Scarico titoli",
       distribution: "Distribuzione",
       interest: "Interessi",
-      fee: "Commissione",
+      fee: "Commissioni",
       tax: "Imposta",
       transfer: "Trasferimento titoli",
       stPending: "In sospeso",
@@ -2066,8 +2111,15 @@
       edLossColorHelp: "Colore di un ribasso. Vuoto: il rosso di Scalable.",
       edElTitle: "Titolo della scheda",
       edElTitleHelp: "L'aspetto del titolo della scheda.",
-      edElUpdated: "Ultimo aggiornamento",
-      edElUpdatedHelp: "La nota accanto al titolo.",
+      edElUpdated: "Pulsante di aggiornamento",
+      edElUpdatedHelp: "Il pulsante in alto a destra, con il tempo trascorso dall'ultimo aggiornamento.",
+      edRefreshIcon: "Simbolo",
+      edRefreshIconHelp: "Il simbolo del pulsante. Se svuotato, torna quello predefinito.",
+      edRefreshSizeHelp: "Dimensione del simbolo, es. 20px.",
+      edRefreshBg: "Sfondo",
+      edRefreshBgHelp: "Disegna il pulsante dentro un badge.",
+      edRefreshBgColor: "Colore di sfondo",
+      edRefreshBgColorHelp: "Colore del badge. Vuoto mantiene quello del tema.",
       edElTabs: "Sezioni",
       edElTabsHelp: "La riga delle sezioni. Il secondo colore è quello della sezione aperta.",
       edTabsActive: "Sezione aperta",
@@ -2224,6 +2276,9 @@
       updatedNow: "actualizado ahora mismo",
       updatedMin: (n) => `actualizado hace ${n} min`,
       updatedHours: (n) => `actualizado hace ${n} h`,
+      agoNow: "ahora mismo",
+      agoMin: (n) => `hace ${n} min`,
+      agoHours: (n) => `hace ${n} h`,
       back: "Atrás",
       refresh: "Actualizar ahora",
       signInNeeded: "Scalable pide iniciar sesión de nuevo: Ajustes → Reparaciones.",
@@ -2322,9 +2377,12 @@
       sell: "Venta",
       deposit: "Ingreso",
       withdrawal: "Retirada",
+      subscription: "Suscripción",
+      bookedIn: "Entrada de valores",
+      bookedOut: "Salida de valores",
       distribution: "Distribución",
       interest: "Intereses",
-      fee: "Comisión",
+      fee: "Comisiones",
       tax: "Impuesto",
       transfer: "Traspaso de valores",
       stPending: "Pendiente",
@@ -2606,8 +2664,15 @@
       edLossColorHelp: "Color para una bajada. Vacío mantiene el rojo de Scalable.",
       edElTitle: "Título de la tarjeta",
       edElTitleHelp: "Cómo se dibuja el título de la tarjeta.",
-      edElUpdated: "Última actualización",
-      edElUpdatedHelp: "La nota junto al título.",
+      edElUpdated: "Botón de actualizar",
+      edElUpdatedHelp: "El botón arriba a la derecha, con el tiempo transcurrido desde la última actualización.",
+      edRefreshIcon: "Símbolo",
+      edRefreshIconHelp: "El símbolo del botón. Si se vacía, vuelve el predeterminado.",
+      edRefreshSizeHelp: "Tamaño del símbolo, p. ej. 20px.",
+      edRefreshBg: "Fondo",
+      edRefreshBgHelp: "Dibuja el botón sobre una píldora.",
+      edRefreshBgColor: "Color de fondo",
+      edRefreshBgColorHelp: "Color de la píldora. Vacío mantiene el del tema.",
       edElTabs: "Pestañas",
       edElTabsHelp: "La línea de pestañas. El segundo color es el de la pestaña abierta.",
       edTabsActive: "Pestaña abierta",
@@ -2764,6 +2829,9 @@
       updatedNow: "zojuist bijgewerkt",
       updatedMin: (n) => `${n} min geleden bijgewerkt`,
       updatedHours: (n) => `${n} uur geleden bijgewerkt`,
+      agoNow: "zojuist",
+      agoMin: (n) => `${n} min geleden`,
+      agoHours: (n) => `${n} uur geleden`,
       back: "Terug",
       refresh: "Nu bijwerken",
       signInNeeded: "Scalable vraagt om opnieuw aan te melden: Instellingen → Reparaties.",
@@ -2862,6 +2930,9 @@
       sell: "Verkoop",
       deposit: "Storting",
       withdrawal: "Opname",
+      subscription: "Inschrijving",
+      bookedIn: "Inboeking",
+      bookedOut: "Uitboeking",
       distribution: "Uitkering",
       interest: "Rente",
       fee: "Kosten",
@@ -3146,8 +3217,15 @@
       edLossColorHelp: "Kleur voor een daling. Leeg houdt het rood van Scalable.",
       edElTitle: "Kaarttitel",
       edElTitleHelp: "Hoe de titel van de kaart wordt getekend.",
-      edElUpdated: "Laatste update",
-      edElUpdatedHelp: "De notitie naast de titel.",
+      edElUpdated: "Vernieuwknop",
+      edElUpdatedHelp: "De knop rechtsboven, met de tijd sinds de laatste keer ophalen.",
+      edRefreshIcon: "Symbool",
+      edRefreshIconHelp: "Het symbool van de knop. Leeggemaakt komt de standaard terug.",
+      edRefreshSizeHelp: "Grootte van het symbool, bijv. 20px.",
+      edRefreshBg: "Achtergrond",
+      edRefreshBgHelp: "Tekent de knop op een badge.",
+      edRefreshBgColor: "Achtergrondkleur",
+      edRefreshBgColorHelp: "Kleur van de badge. Leeg behoudt die van het thema.",
       edElTabs: "Tabbladen",
       edElTabsHelp: "De tabregel. De tweede kleur is die van het geopende tabblad.",
       edTabsActive: "Geopend tabblad",
@@ -3398,7 +3476,13 @@
     gain_color: "",
     loss_color: "",
     ...look("title"),
-    ...look("updated"),
+    // The refresh pill at the end of the title's line.
+    ...look("updated", {
+      updated_icon: "mdi:refresh",
+      updated_icon_size: "",
+      updated_background: true,
+      updated_background_color: "",
+    }),
     ...look("tabs", { tabs_active_color: "" }),
     ...look("overnight_tabs", { overnight_tabs_active_color: "" }),
     ...look("period", { period_active_background_color: "" }),
@@ -3917,13 +4001,16 @@
       .join("");
   }
 
-  function updatedText(str, iso) {
+  // How long ago Scalable was read. On the refresh pill the symbol says
+  // what the time is about, so there it is only the time.
+  function updatedText(str, iso, short) {
     if (!iso) return "";
     const minutes = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
     if (!Number.isFinite(minutes)) return "";
-    if (minutes < 1) return str.updatedNow;
-    if (minutes < 60) return str.updatedMin(minutes);
-    return str.updatedHours(Math.floor(minutes / 60));
+    if (minutes < 1) return short ? str.agoNow : str.updatedNow;
+    if (minutes < 60) return short ? str.agoMin(minutes) : str.updatedMin(minutes);
+    const hours = Math.floor(minutes / 60);
+    return short ? str.agoHours(hours) : str.updatedHours(hours);
   }
 
   function escapeHtml(value) {
@@ -4101,7 +4188,41 @@
     // to see where the price came from, and is not part of the change.
     const cut = Math.max(0, Math.min(values.length - 2, opts.cut || 0));
     const before = cut > 0 ? stretch(0, cut) : "";
-    const line = stretch(cut, values.length - 1);
+    // The coloured stretch as two paths, cut wherever it crosses the
+    // reference: the part above in the gain colour, the part below in the
+    // loss colour. Plain strokes - a stroke painted with a gradient of two
+    // stops at one offset comes out in the loss colour alone on iOS.
+    const sides = { gain: "", loss: "" };
+    const ends = { gain: "", loss: "" };
+    const piece = (side, xa, ya, xb, yb) => {
+      const from = `${xa.toFixed(2)},${ya.toFixed(2)}`;
+      const to = `${xb.toFixed(2)},${yb.toFixed(2)}`;
+      sides[side] += `${ends[side] === from ? "" : `M${from}`}L${to}`;
+      ends[side] = to;
+    };
+    const refLine = y(reference);
+    for (let i = cut + 1, last = gaps[cut] ? -1 : cut; i < values.length; i++) {
+      if (gaps[i]) {
+        last = -1;
+        continue;
+      }
+      if (last >= 0) {
+        const xa = last * step;
+        const xb = i * step;
+        const ya = y(values[last]);
+        const yb = y(values[i]);
+        const sideA = values[last] >= reference ? "gain" : "loss";
+        const sideB = values[i] >= reference ? "gain" : "loss";
+        if (sideA === sideB) {
+          piece(sideA, xa, ya, xb, yb);
+        } else {
+          const at = xa + ((xb - xa) * (values[last] - reference)) / (values[last] - values[i]);
+          piece(sideA, xa, ya, at, refLine);
+          piece(sideB, at, refLine, xb, yb);
+        }
+      }
+      last = i;
+    }
     const lineStart = (cut * step).toFixed(2);
     const refY = y(reference);
     const split = Math.max(0, Math.min(1, refY / height));
@@ -4127,10 +4248,6 @@
     return (
       `<svg viewBox="0 0 100 ${height}" preserveAspectRatio="none" aria-hidden="true">` +
       `<defs>` +
-      `<linearGradient id="${id}l" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${height}">` +
-      `<stop offset="${split}" style="stop-color: var(--sc-gain)"/>` +
-      `<stop offset="${split}" style="stop-color: var(--sc-loss)"/>` +
-      `</linearGradient>` +
       // The fill lies between the curve and the reference: strongest where
       // the curve is furthest from it, gone where the two meet - in the gain
       // colour above the reference and in the loss colour below.
@@ -4154,8 +4271,14 @@
         ? `<path d="${before}" class="before" fill="none" stroke-width="${width}"` +
           ` stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`
         : "") +
-      `<path d="${line}" fill="none" stroke="url(#${id}l)" stroke-width="${width}"` +
-      ` stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>` +
+      ["gain", "loss"]
+        .map((side) =>
+          sides[side]
+            ? `<path d="${sides[side]}" fill="none" style="stroke: var(--sc-${side})" stroke-width="${width}"` +
+              ` stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`
+            : ""
+        )
+        .join("") +
       `</svg>`
     );
   }
@@ -4319,6 +4442,9 @@
   const CASH_LABELS = {
     DEPOSIT: "deposit",
     WITHDRAWAL: "withdrawal",
+    // Money moved on inside Scalable, to a fixed-term deposit for one: the
+    // web app lists it as a withdrawal.
+    CASH_TRANSFER_OUT: "withdrawal",
     DIVIDEND: "distribution",
     DISTRIBUTION: "distribution",
     INTEREST: "interest",
@@ -4359,7 +4485,12 @@
       const raw = String(tx.cash.transactionType || "");
       const key = CASH_LABELS[raw] || (/CORPORATE/i.test(raw) ? "corporate" : /REINVEST/i.test(raw) ? "reinvestment" : null);
       info.type = key || "other";
-      info.kind = key ? str[key] : plain(tx.cash.transactionType);
+      // What a subscription to an IPO cost: the web app calls it that.
+      info.kind = key
+        ? str[key]
+        : raw === "IPO"
+          ? str.subscription || STRINGS.en.subscription
+          : plain(tx.cash.transactionType);
       // Money coming in and money going out, told apart the way the web app
       // tells a deposit: a tray with an arrow into it and the amount in the
       // gain colour - and, for the way out, the arrow leaving and the loss
@@ -4369,7 +4500,16 @@
         info.tone = "gain";
       } else if (key === "withdrawal") {
         info.icon = "mdi:tray-arrow-up";
-        info.tone = "loss";
+        // The web app writes a transfer inside Scalable in plain text.
+        if (raw !== "CASH_TRANSFER_OUT") info.tone = "loss";
+      } else if (key === "distribution") {
+        // The web app draws a distribution with stacked coins and writes
+        // what it paid in the gain colour.
+        info.icon = "mdi:circle-multiple-outline";
+        if (!(toNumber(tx.cash.amount) < 0)) info.tone = "gain";
+      } else if (key === "fee") {
+        // A receipt, as the web app draws a fee; the amount stays plain.
+        info.icon = "mdi:receipt-text-outline";
       }
       info.name = tx.description || "";
       info.isin = tx.cash.relatedIsin;
@@ -4378,6 +4518,17 @@
       const raw = String(tx.nonTradeSecurity.transactionType || "");
       info.type = /CORPORATE/i.test(raw) ? "corporate" : /REINVEST/i.test(raw) ? "reinvestment" : "transfer";
       info.kind = info.type === "transfer" ? str.transfer : str[info.type];
+      // Securities booked into the account and out of it, as an IPO's
+      // allocation is: the web app's briefcase and its two words, and what
+      // came in with them in the gain colour.
+      const swap = raw === "SWAP_IN" ? "bookedIn" : raw === "SWAP_OUT" ? "bookedOut" : null;
+      if (swap) {
+        info.kind = str[swap] || STRINGS.en[swap];
+        info.icon = "mdi:briefcase-outline";
+        // Without money the web app leaves the end of the line empty.
+        info.bare = true;
+        if (toNumber(tx.nonTradeSecurity.amount) > 0) info.tone = "gain";
+      }
       info.name = tx.description || tx.nonTradeSecurity.isin || "";
       info.isin = tx.nonTradeSecurity.isin;
       info.units = toNumber(tx.nonTradeSecurity.quantity);
@@ -4404,7 +4555,7 @@
     else if (tx.status === "REJECTED") info.end = str.stRejected;
     else if (tx.status === "EXPIRED") info.end = str.stExpired;
     else if (info.amount) info.end = money(hass, info.amount);
-    else if (tx.status === "FILLED" || tx.status === "SETTLED") info.end = str.stDone;
+    else if (tx.status === "FILLED" || tx.status === "SETTLED") info.end = info.bare ? "" : str.stDone;
     else info.end = plain(tx.status);
     return info;
   }
@@ -5071,23 +5222,33 @@
       // Scalable has ended the sign-in: the figures are the last ones read,
       // and the line says so in red until the repair has been through.
       const stale = !!(data && data.sign_in_needed);
+      // The refresh is a pill at the end of the line, the update time in it
+      // behind the symbol; without the refresh the time stands alone.
+      const look = config.show_refresh
+        ? ""
+        : elementStyle({ ...config, updated_background: true, updated_background_color: "" }, "updated");
+      const updated = config.show_updated
+        ? `<span class="updated${stale ? " stale" : ""}" style="${look}"` +
+          `${stale ? ` title="${escapeHtml(str.signInNeeded)}"` : ""}></span>`
+        : "";
+      const iconSize = CSS.supports("width", config.updated_icon_size)
+        ? ` style="--mdc-icon-size: ${escapeHtml(config.updated_icon_size)}"`
+        : "";
       head.innerHTML =
         (config.show_title === false
           ? ""
           : `<span class="title" style="${elementStyle(config, "title")}">` +
             `${escapeHtml(config.title || (data && data.name) || str.title)}</span>`) +
-        (config.show_updated
-          ? `<span class="updated${stale ? " stale" : ""}" style="${elementStyle(config, "updated")}"` +
-            `${stale ? ` title="${escapeHtml(str.signInNeeded)}"` : ""}></span>`
-          : "") +
+        (config.show_refresh ? "" : updated) +
         productSelect +
         (config.show_refresh
           ? `<button type="button" class="refresh${this._refreshing ? " busy" : ""}` +
-            `${this._refreshFailed || stale ? " failed" : ""}"` +
+            `${this._refreshFailed || stale ? " failed" : ""}" style="${elementStyle(config, "updated")}"` +
             ` data-action="refresh" title="${escapeHtml(
               stale ? str.signInNeeded : this._refreshFailed ? str.failed(this._refreshFailed) : str.refresh
             )}"` +
-            ` aria-label="${escapeHtml(str.refresh)}"><ha-icon icon="mdi:refresh"></ha-icon></button>`
+            ` aria-label="${escapeHtml(str.refresh)}"><ha-icon icon="${escapeHtml(config.updated_icon || "mdi:refresh")}"` +
+            `${iconSize}></ha-icon>${updated}</button>`
           : "");
       this._renderUpdated();
 
@@ -5166,7 +5327,7 @@
     _renderUpdated() {
       if (!this.shadowRoot || !this._hass) return;
       const el = this.shadowRoot.querySelector(".updated");
-      if (el) el.textContent = updatedText(t(this._hass), this._data && this._data.updated);
+      if (el) el.textContent = updatedText(t(this._hass), this._data && this._data.updated, !!el.closest(".refresh"));
     }
 
     // Colours, sizes and the background - everything the config says about
@@ -7190,10 +7351,24 @@
     updated: {
       label: "edElUpdated",
       help: "edElUpdatedHelp",
+      icon: {
+        key: "updated_icon",
+        label: "edRefreshIcon",
+        help: "edRefreshIconHelp",
+        size: { key: "updated_icon_size", label: "edLogoSize", help: "edRefreshSizeHelp" },
+      },
+      // The pill it stands on: a switch on the colour's row, and its colour.
+      bgToggle: { key: "updated_background", label: "edRefreshBg", help: "edRefreshBgHelp" },
+      extra: {
+        key: "updated_background_color",
+        label: "edRefreshBgColor",
+        help: "edRefreshBgColorHelp",
+        fallback: "var(--secondary-background-color)",
+      },
       colorHelp: "edColorHelp",
       fontHelp: "edFontHelp",
       fallback: "var(--secondary-text-color)",
-      hidden: (config) => config.show_title === false || config.show_updated === false,
+      hidden: (config) => config.show_updated === false && config.show_refresh === false,
     },
     tabs: {
       label: "edElTabs",
@@ -9742,15 +9917,28 @@
              overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .updated { margin-left: auto; font-size: 0.85em; color: var(--secondary-text-color);
                white-space: nowrap; }
-    .refresh { all: unset; cursor: pointer; align-self: center; display: inline-flex;
-               color: var(--secondary-text-color); --mdc-icon-size: 18px; }
-    /* Alone at the end of the line where nothing is said beside it. */
-    .title + .refresh { margin-left: auto; }
+    /* The refresh: a pill at the end of the line, the symbol and how long
+       ago Scalable was read. */
+    .refresh { all: unset; flex: none; margin-left: auto; cursor: pointer; align-self: center;
+               display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px;
+               border-radius: 999px; background: var(--secondary-background-color);
+               font-size: 0.8rem; line-height: 1.4; min-height: 1.4em; box-sizing: content-box;
+               color: var(--secondary-text-color); white-space: nowrap; --mdc-icon-size: 16px; }
+    .refresh ha-icon { display: flex; }
+    .refresh .updated { margin-left: 0; font-size: inherit; color: inherit;
+                        text-box: trim-both cap alphabetic; }
+    .refresh .updated:empty { display: none; }
     .refresh:hover { color: var(--primary-text-color); }
-    .refresh.failed { color: var(--error-color, #db4437); }
-    .updated.stale { color: var(--error-color, #db4437); }
+    .refresh:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+    /* Said in red whatever colour the layout gives the pill. */
+    .refresh.failed { color: var(--error-color, #db4437) !important; }
+    .updated.stale, .refresh .updated.stale { color: var(--error-color, #db4437); }
     .refresh.busy ha-icon { animation: sc-turn 1s linear infinite; }
     @keyframes sc-turn { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .refresh.busy ha-icon { animation: none; }
+      .refresh.busy { opacity: 0.5; }
+    }
 
     .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 14px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 0 22px; flex: 1 1 auto;

@@ -46,7 +46,7 @@ Mientras el valor no se puede negociar - fuera de los días laborables de 06:00 
 
 ## Transacciones
 
-Primero las órdenes abiertas, el resto bajo su día, con una búsqueda y tres filtros como en la web app. **Fecha** ofrece los últimos 7, 30 y 365 días o un intervalo propio y nombra lo elegido; **Tipo** y **Estado** son listas de casillas que muestran cuántas están marcadas. Los ingresos y las retiradas llevan su propio símbolo, con el importe en verde o en rojo; el producto de una venta también va en verde.
+Primero las órdenes abiertas, el resto bajo su día, con una búsqueda y tres filtros como en la web app. **Fecha** ofrece los últimos 7, 30 y 365 días o un intervalo propio y nombra lo elegido; **Tipo** y **Estado** son listas de casillas que muestran cuántas están marcadas. Los ingresos y las retiradas llevan su propio símbolo, con el importe en verde o en rojo - una transferencia dentro de Scalable cuenta como retirada y queda en texto normal. Una distribución muestra monedas y el importe en verde, las comisiones un recibo, y los valores que entran o salen de la cuenta un maletín; el producto de una venta también va en verde.
 
 Un clic abre la página propia de la transacción: cantidad ordenada y ejecutada, precio límite y precio stop con su distancia al precio actual, validez, centro de negociación, precio de ejecución, importe, el historial de la orden y la referencia que le da Scalable.
 

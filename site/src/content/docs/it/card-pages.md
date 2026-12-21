@@ -46,7 +46,7 @@ Finché il titolo non può essere negoziato - fuori dai giorni feriali dalle 06:
 
 ## Transazioni
 
-Prima gli ordini aperti, il resto sotto il rispettivo giorno, con una ricerca e tre filtri come nella web app. **Data** offre gli ultimi 7, 30 e 365 giorni o un intervallo a tua scelta e indica che cosa è stato scelto; **Tipo** e **Stato** sono elenchi con caselle che mostrano quante sono spuntate. Versamenti e prelievi hanno un simbolo proprio e l'importo in verde o in rosso; anche il ricavato di una vendita è verde.
+Prima gli ordini aperti, il resto sotto il rispettivo giorno, con una ricerca e tre filtri come nella web app. **Data** offre gli ultimi 7, 30 e 365 giorni o un intervallo a tua scelta e indica che cosa è stato scelto; **Tipo** e **Stato** sono elenchi con caselle che mostrano quante sono spuntate. Versamenti e prelievi hanno un simbolo proprio e l'importo in verde o in rosso - un trasferimento all'interno di Scalable conta come prelievo e resta in testo normale. Una distribuzione mostra delle monete e l'importo in verde, le commissioni una ricevuta, e i titoli caricati o scaricati dal conto una valigetta; anche il ricavato di una vendita è verde.
 
 Un clic apre la pagina della transazione: quantità ordinata ed eseguita, prezzo limite e prezzo stop con la loro distanza dal prezzo attuale, validità, sede di negoziazione, prezzo di esecuzione, importo, la cronologia dell'ordine e il riferimento che Scalable gli assegna.
 

@@ -2,6 +2,15 @@
 
 All notable changes to this integration are documented here.
 
+## v3.2.1
+
+### Changed
+- **The refresh button is a pill.** It carries the symbol and, beside it, how long ago the figures were read - "4 min ago". Its block under **Layout** is called **Refresh button** now, in the place of **Last updated**, and sets its symbol and the symbol's size, its colour, its background with a colour of its own, and the font. What you had set for the text's colour and font still applies.
+- **Transactions read like in Scalable's own list.** A distribution has the coins as its symbol and its amount in the gain colour. Fees have a receipt and are called **Fees**. The bookings of a subscription - an IPO, for one - are named **Subscription**, **Booked in** and **Booked out**, with a briefcase for the two bookings. Money moved from the broker to another Scalable product is a **Withdrawal** with its amount in the plain text colour.
+
+### Fixed
+- **The small curves had one colour in the iOS app.** In Home Assistant's app on an iPhone the coloured part of a curve was drawn in the loss colour throughout, also where it ran above its starting line. It is drawn in the gain colour above and in the loss colour below again, as in a browser.
+
 ## v3.2.0
 
 ### Added

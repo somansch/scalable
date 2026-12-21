@@ -46,7 +46,7 @@ Solange das Wertpapier nicht gehandelt werden kann - außerhalb von werktags 06:
 
 ## Transaktionen
 
-Offene Orders zuerst, der Rest unter seinem Tag, mit einer Suche und drei Filtern wie in der Web-App. **Datum** bietet die letzten 7, 30 und 365 Tage oder eine eigene Spanne an und nennt, was gewählt wurde; **Typ** und **Status** sind Ankreuzlisten, die zeigen, wie viele angehakt sind. Ein- und Auszahlungen tragen ihr eigenes Symbol, der Betrag in Grün oder Rot; auch der Erlös eines Verkaufs ist grün.
+Offene Orders zuerst, der Rest unter seinem Tag, mit einer Suche und drei Filtern wie in der Web-App. **Datum** bietet die letzten 7, 30 und 365 Tage oder eine eigene Spanne an und nennt, was gewählt wurde; **Typ** und **Status** sind Ankreuzlisten, die zeigen, wie viele angehakt sind. Ein- und Auszahlungen tragen ihr eigenes Symbol, der Betrag in Grün oder Rot - eine Überweisung innerhalb von Scalable zählt als Auszahlung und bleibt in normaler Schrift. Eine Ausschüttung zeigt Münzen und einen grünen Betrag, Gebühren einen Beleg, Ein- und Ausbuchungen von Wertpapieren eine Aktentasche; auch der Erlös eines Verkaufs ist grün.
 
 Ein Klick öffnet die eigene Seite der Transaktion: beauftragte und ausgeführte Stückzahl, Limit- und Stoppreis mit ihrem Abstand zum aktuellen Kurs, Gültigkeit, Handelsplatz, Ausführungskurs, Betrag, der Verlauf der Order und die Referenz, die Scalable ihr gibt.
 

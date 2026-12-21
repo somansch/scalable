@@ -46,7 +46,7 @@ Zolang het effect niet kan worden verhandeld - buiten werkdagen van 06:00 tot 23
 
 ## Transacties
 
-Eerst de open orders, de rest onder hun dag, met een zoekfunctie en drie filters zoals in de web-app. **Datum** biedt de laatste 7, 30 en 365 dagen of een eigen periode en noemt wat er is gekozen; **Type** en **Status** zijn afvinklijsten die tonen hoeveel er zijn aangevinkt. Stortingen en opnames dragen hun eigen symbool, het bedrag in groen of rood; de opbrengst van een verkoop is ook groen.
+Eerst de open orders, de rest onder hun dag, met een zoekfunctie en drie filters zoals in de web-app. **Datum** biedt de laatste 7, 30 en 365 dagen of een eigen periode en noemt wat er is gekozen; **Type** en **Status** zijn afvinklijsten die tonen hoeveel er zijn aangevinkt. Stortingen en opnames dragen hun eigen symbool, het bedrag in groen of rood - een overboeking binnen Scalable telt als opname en blijft in gewone tekst. Een uitkering toont munten en een groen bedrag, kosten een bon, en effecten die worden in- of uitgeboekt een aktetas; de opbrengst van een verkoop is ook groen.
 
 Een klik opent de eigen pagina van de transactie: bestelde en uitgevoerde hoeveelheid, limiet- en stopprijs met hun afstand tot de huidige koers, geldigheid, handelsplaats, uitvoeringskoers, bedrag, het verloop van de order en de referentie die Scalable eraan geeft.
 

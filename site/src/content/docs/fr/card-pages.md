@@ -46,7 +46,7 @@ Tant que le titre ne peut pas être négocié - en dehors des jours de semaine d
 
 ## Transactions
 
-Les ordres en cours d'abord, le reste sous son jour, avec une recherche et trois filtres comme dans la web app. **Date** propose les 7, 30 et 365 derniers jours ou une plage de votre choix et nomme ce qui a été choisi ; **Type** et **Statut** sont des listes à cocher qui indiquent combien de cases sont cochées. Les dépôts et les retraits portent leur propre symbole, le montant en vert ou en rouge ; le produit d'une vente est vert lui aussi.
+Les ordres en cours d'abord, le reste sous son jour, avec une recherche et trois filtres comme dans la web app. **Date** propose les 7, 30 et 365 derniers jours ou une plage de votre choix et nomme ce qui a été choisi ; **Type** et **Statut** sont des listes à cocher qui indiquent combien de cases sont cochées. Les dépôts et les retraits portent leur propre symbole, le montant en vert ou en rouge - un virement à l'intérieur de Scalable compte comme un retrait et reste en texte normal. Une distribution affiche des pièces et un montant en vert, les frais un reçu, et les titres inscrits ou sortis du compte une mallette ; le produit d'une vente est vert lui aussi.
 
 Un clic ouvre la page propre à la transaction : quantité ordonnée et quantité exécutée, prix limite et prix stop avec leur distance au cours actuel, validité, place de négociation, cours d'exécution, montant, l'historique de l'ordre et la référence que Scalable lui donne.
 

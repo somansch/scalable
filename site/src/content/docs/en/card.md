@@ -3,7 +3,7 @@ title: "The Scalable card"
 description: "The card that shows the portfolio the way Scalable's web app does, and what differs from the web app."
 ---
 
-![The Scalable card's overview: the broker's head with its plan, the total value with today's change and a curve beside it, the cash balance with what can be invested, and the positions under Stocks and ETFs, each with its logo, a small curve, its change and its price - Siemens Energy with an open order and the Market Insights sparkle; beside it the watchlist, and a third card on the overnight savings account. Amounts and the names of the other positions are blurred](../../../assets/docs/scalable-card-overview.png)
+![The Scalable card's overview: the broker's head with its plan, the total value with today's change and a curve beside it, the cash balance with what can be invested, and the positions under Stocks and ETFs, each with its logo, a small curve, its change and its price - two of them with an open order, one with the Market Insights sparkle; beside it the watchlist, and a third card on the overnight savings account. Amounts and the names of the other positions are blurred](../../../assets/docs/scalable-card-overview.png)
 
 The integration's own card: the portfolio the way Scalable's web app shows it, with the same tabs - **Overview, Savings plans, Price alerts, Insights, Transactions**. Where the account has more than the broker, a dropdown under the title switches to the [overnight savings, a fixed-term deposit or the credit](../card-pages/#overnight-savings-fixed-term-deposits-and-credit) or a Wealth portfolio, the way the web app's start page offers them. Every product opens with its head: its symbol on a disc, its name and, for the broker, the plan, read off its monthly fee booking.
 
