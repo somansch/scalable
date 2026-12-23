@@ -2,6 +2,11 @@
 
 All notable changes to this integration are documented here.
 
+## Unreleased
+
+### Fixed
+- **A corrected trade no longer hides the purchase value.** When Scalable cancels a settled trade and books it again, the history holds the trade, its cancellation and the correction. The trade was counted twice, so the quantity did not match the position and the purchase value and the return read unknown. The cancelled trade is now left out.
+
 ## v3.2.1
 
 ### Changed
