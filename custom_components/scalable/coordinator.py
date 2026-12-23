@@ -511,6 +511,51 @@ def _held_quantity(item: Any) -> float:
     return _number((item.get("position") or {}).get("filled")) or 0.0
 
 
+def _without_cancelled(transactions: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The history without the trades that were cancelled after they settled.
+
+    Scalable corrects a settled trade with two more bookings: a cancellation,
+    which repeats the trade's units and amount, and the corrected trade. The
+    trade itself stays in the list as settled, so it is taken out here together
+    with its cancellation. A cancellation that matches no trade is only left
+    out; the check against the position's quantity catches what that misses.
+    """
+    kept: list[dict[str, Any]] = []
+    cancellations: list[dict[str, Any]] = []
+    for item in transactions:
+        (cancellations if item.get("isCancellation") else kept).append(item)
+
+    def key(item: dict[str, Any]) -> tuple[Any, ...] | None:
+        trade = item.get("security") or {}
+        units = _number(trade.get("quantity"))
+        amount = _number(trade.get("amount"))
+        if (
+            item.get("kind") != "security"
+            or item.get("status") not in TX_DONE
+            or not trade.get("isin")
+            or units is None
+            or amount is None
+        ):
+            return None
+        # A cancellation carries the amount with the opposite sign.
+        return (trade["isin"], trade.get("side"), round(units, 6), round(abs(amount), 4))
+
+    for cancellation in cancellations:
+        wanted = key(cancellation)
+        if wanted is None:
+            continue
+        at = cancellation.get("lastEventAt") or ""
+        matches = [
+            item
+            for item in kept
+            if (item.get("lastEventAt") or "") <= at and key(item) == wanted
+        ]
+        if matches:
+            latest = max(matches, key=lambda item: item.get("lastEventAt") or "")
+            kept = [item for item in kept if item is not latest]
+    return kept
+
+
 def cost_basis(
     transactions: list[dict[str, Any]], held: dict[str, float]
 ) -> dict[str, float | None]:
@@ -527,8 +572,10 @@ def cost_basis(
     cost: dict[str, float] = {}
     unknown: set[str] = set()
 
-    for item in sorted(transactions, key=lambda tx: tx.get("lastEventAt") or ""):
-        if item.get("isCancellation") or item.get("status") not in TX_DONE:
+    for item in sorted(
+        _without_cancelled(transactions), key=lambda tx: tx.get("lastEventAt") or ""
+    ):
+        if item.get("status") not in TX_DONE:
             continue
         if item.get("kind") == "non_trade_security":
             # Transfers, splits, spin-offs: they move units without a price.
