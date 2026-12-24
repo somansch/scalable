@@ -2,6 +2,11 @@
 
 All notable changes to this integration are documented here.
 
+## v3.2.3
+
+### Fixed
+- **An exchange holiday is no longer drawn as a trading day.** On a weekday without trading - Christmas Eve, Good Friday - the one-day curves took the holiday for the present day: a flat line, with the last trading day in grey before it. Such a day now counts like a Sunday, so the curves stand on the last trading day and the day before it, as in Scalable's own app. The longer periods leave the holiday out as well. The days come from the `holidays` library, which Home Assistant brings along, in its calendar for Xetra.
+
 ## v3.2.2
 
 ### Fixed

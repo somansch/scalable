@@ -9,6 +9,6 @@
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/somansch/scalable/issues",
-  "requirements": ["mcp>=1.26.0"],
-  "version": "3.2.2"
+  "requirements": ["holidays>=0.50", "mcp>=1.26.0"],
+  "version": "3.2.3"
 }

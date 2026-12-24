@@ -3641,7 +3641,59 @@
   // the close it stays at 23:00 of that day until the next trading day
   // opens at 06:00 - the charts stand still over the night and the
   // weekend, and "one day" at 00:15 is still the day that closed.
-  const isWeekday = (date) => date.getDay() !== 0 && date.getDay() !== 6;
+  // The weekdays on which Scalable's exchanges stay shut. To the charts
+  // such a day is a Sunday - without it a holiday would be drawn as a
+  // flat line. The integration reads them from the holidays library
+  // (Xetra's calendar) and hands them over once; until then, and for
+  // years it did not send, the card keeps to a calendar of its own: New
+  // Year's Day, Good Friday, Easter Monday, the first of May, Christmas
+  // Eve, both days of Christmas and New Year's Eve.
+  let CLOSED_DAYS = null;
+  let CLOSED_SPAN = [0, 0];
+  let CLOSED_ASKED = 0;
+  function loadClosedDays(hass, done) {
+    const year = new Date().getFullYear();
+    if (!hass || !hass.connection || CLOSED_ASKED === year) return;
+    CLOSED_ASKED = year;
+    hass.connection
+      .sendMessagePromise({ type: "scalable/closed_days" })
+      .then((result) => {
+        if (!result || !Array.isArray(result.days) || !result.days.length) return;
+        CLOSED_DAYS = new Set(result.days);
+        CLOSED_SPAN = [Number(result.from) || 0, Number(result.to) || 0];
+        done();
+      })
+      .catch(() => {});
+  }
+  const EASTER = new Map();
+  function easterSunday(year) {
+    if (!EASTER.has(year)) {
+      const a = year % 19;
+      const b = Math.floor(year / 100);
+      const c = year % 100;
+      const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+      const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+      const m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const month = Math.floor((h + l - 7 * m + 114) / 31);
+      const day = ((h + l - 7 * m + 114) % 31) + 1;
+      EASTER.set(year, Date.UTC(year, month - 1, day));
+    }
+    return EASTER.get(year);
+  }
+  // month counts from 1.
+  function isHoliday(year, month, day) {
+    if (CLOSED_DAYS && year >= CLOSED_SPAN[0] && year <= CLOSED_SPAN[1]) {
+      return CLOSED_DAYS.has(`${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`);
+    }
+    if (month === 1 && day === 1) return true;
+    if (month === 5 && day === 1) return true;
+    if (month === 12 && (day === 24 || day === 25 || day === 26 || day === 31)) return true;
+    const gone = Math.round((Date.UTC(year, month - 1, day) - easterSunday(year)) / 86400000);
+    return gone === -2 || gone === 1;
+  }
+  const isWeekday = (date) =>
+    date.getDay() !== 0 && date.getDay() !== 6 &&
+    !isHoliday(date.getFullYear(), date.getMonth() + 1, date.getDate());
   // Scalable keeps its hours in Germany, whatever clock the browser runs
   // on: the hour and the weekday of a moment, read in Scalable's zone.
   const MARKET_ZONE = "Europe/Berlin";
@@ -3649,20 +3701,26 @@
     try {
       const parts = new Intl.DateTimeFormat("en-US", {
         timeZone: MARKET_ZONE, weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23",
+        year: "numeric", month: "numeric", day: "numeric",
       }).formatToParts(new Date(stamp));
       const read = (type) => (parts.find((part) => part.type === type) || {}).value;
       return {
         weekday: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(read("weekday")),
         hour: Number(read("hour")) + Number(read("minute")) / 60,
+        holiday: isHoliday(Number(read("year")), Number(read("month")), Number(read("day"))),
       };
     } catch (err) {
       const at = new Date(stamp);
-      return { weekday: at.getDay(), hour: at.getHours() + at.getMinutes() / 60 };
+      return {
+        weekday: at.getDay(),
+        hour: at.getHours() + at.getMinutes() / 60,
+        holiday: isHoliday(at.getFullYear(), at.getMonth() + 1, at.getDate()),
+      };
     }
   }
   const marketOpen = (stamp) => {
     const clock = marketClock(stamp);
-    return clock.weekday !== 0 && clock.weekday !== 6 && clock.hour >= TRADING_OPEN && clock.hour < TRADING_CLOSE;
+    return clock.weekday !== 0 && clock.weekday !== 6 && !clock.holiday && clock.hour >= TRADING_OPEN && clock.hour < TRADING_CLOSE;
   };
   function tradingNow() {
     const now = new Date();
@@ -3689,7 +3747,7 @@
     let day = dayStart(tradingNow());
     let left = before;
     for (;;) {
-      if (day.getDay() !== 0 && day.getDay() !== 6) {
+      if (isWeekday(day)) {
         if (left === 0) return day;
         left -= 1;
       }
@@ -4717,6 +4775,7 @@
       const entry = this._config.entry || "";
       this._subscribedTo = entry;
       this._subscribing = true;
+      loadClosedDays(this._hass, () => this._render());
       const message = { type: "scalable/subscribe" };
       if (entry) message.entry_id = entry;
       this._hass.connection
@@ -11815,6 +11874,7 @@
       const entry = this._config.entry || "";
       if (this._tkGroupsEntry === entry) return;
       this._tkGroupsEntry = entry;
+      loadClosedDays(this._hass, () => this._render());
       const message = { type: "scalable/subscribe" };
       if (entry) message.entry_id = entry;
       let answered = false;

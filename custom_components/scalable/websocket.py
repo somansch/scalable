@@ -25,6 +25,7 @@ from .const import CHART_TIMEFRAMES, DOMAIN, NEWS_LOCALES, SIGNAL_ENTRY_LOADED
 from .coordinator import PortfolioGroup, FixedTerm, Overnight, Portfolio, Position, Quote, ScalableCoordinator
 from .errors import ScalableError
 from .symbols import async_get_marks
+from .trading_days import async_closed_days
 
 # The portfolio's own figures the card draws a curve of, from the statistics
 # Home Assistant keeps for their sensors.
@@ -421,6 +422,15 @@ async def websocket_refresh(
     connection.send_result(msg["id"])
 
 
+@websocket_api.websocket_command({vol.Required("type"): "scalable/closed_days"})
+@websocket_api.async_response
+async def websocket_closed_days(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """The weekdays without trading, for the card's charts."""
+    connection.send_result(msg["id"], await async_closed_days(hass))
+
+
 @websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/card_version"})
 @callback
 def websocket_card_version(
@@ -442,4 +452,5 @@ def async_register(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, websocket_marks)
     websocket_api.async_register_command(hass, websocket_transaction)
     websocket_api.async_register_command(hass, websocket_refresh)
+    websocket_api.async_register_command(hass, websocket_closed_days)
     websocket_api.async_register_command(hass, websocket_card_version)
